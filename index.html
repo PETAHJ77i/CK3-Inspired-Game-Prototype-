@@ -21,4 +21,34 @@
  <button id="open-panel" class="open-panel hidden">☰ INFO</button><div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter map">⌖</button></div>
  <div id="toast" class="toast">SELECT A REGION TO BEGIN</div>
 </main>
-<script src="map-data.js"></script><script src="app.js"></script></body></html>
+
+<section id="ruler-screen" class="full-screen-view hidden">
+ <div class="screen-topline"><button id="ruler-back" class="back-button">← BACK TO MAP</button><span>THE BRONZE AGE REVIVAL</span></div>
+ <div class="ruler-view-content"><p class="screen-kicker">YOUR CHOSEN STARTING REALM</p><h1 id="ruler-screen-title"></h1><p id="ruler-screen-subtitle" class="screen-subtitle"></p>
+  <div class="ruler-showcase"><div id="ruler-screen-portrait" class="large-portrait"></div><div class="ruler-facts"><span class="fact-label">CULTURE</span><strong id="ruler-culture"></strong><span class="fact-label">RELIGION</span><strong id="ruler-faith"></strong></div></div>
+  <div class="heir-card"><div id="heir-portrait" class="heir-portrait"></div><div><span class="fact-label">HEIR TO THE THRONE</span><strong id="heir-name"></strong><small id="heir-meta"></small></div></div>
+  <div class="ruler-actions"><button id="play-ruler" class="secondary-action">PLAY AS THIS RULER</button><button id="create-ruler" class="primary-action">CREATE YOUR OWN RULER</button></div>
+ </div>
+</section>
+<section id="creator-screen" class="full-screen-view creator-view hidden">
+ <div class="screen-topline"><button id="creator-back" class="back-button">← BACK TO RULER</button><span>CREATE YOUR CHARACTER</span><label class="god-toggle"><input id="creator-god" type="checkbox"> GOD MODE</label></div>
+ <div class="creator-layout">
+  <div class="creator-preview-column"><div class="preview-stage"><canvas id="character-preview" width="96" height="112"></canvas></div><p class="preview-caption">CHARACTER PREVIEW</p><p class="preview-hint">Your character gently moves and blinks.</p></div>
+  <div class="creator-controls">
+   <section class="creator-section"><h2>IDENTITY & APPEARANCE</h2><label>Character name<input id="character-name" type="text" maxlength="32" placeholder="Enter a name"></label>
+    <div class="control-grid"><label>Skin tone<select id="skin-tone"><option value="#f0c9a4">Light</option><option value="#d5a17a">Olive</option><option value="#b77c57">Warm brown</option><option value="#9a6548" selected>Brown</option><option value="#684331">Deep brown</option></select></label>
+    <label>Hairstyle<select id="hair-style"><option value="wavy">Wavy</option><option value="cropped">Short / cropped</option><option value="curly">Curly</option><option value="long">Long</option><option value="braids">Braided</option></select></label>
+    <label>Hair color<input id="hair-color" type="color" value="#211b18"></label><label>Facial hair<select id="facial-hair"><option value="none">None</option><option value="mustache">Mustache</option><option value="goatee">Goatee</option><option value="short" selected>Short beard</option><option value="full">Full beard</option></select></label></div>
+   </section>
+   <section class="creator-section"><h2>BACKGROUND</h2><div class="control-grid"><label>Culture<input id="character-culture" type="text"></label><label>Religion<input id="character-religion" type="text"></label></div>
+    <label>Height <span id="height-value">50%</span><input id="height-range" type="range" min="1" max="100" value="50"></label><label>Muscle mass <span id="muscle-value">45%</span><input id="muscle-range" type="range" min="0" max="100" value="45"></label>
+   </section>
+   <section class="creator-section"><h2>PERSONALITY TRAITS <small>CHOOSE UP TO 3</small></h2><div class="trait-grid">
+    <label class="trait-option"><input type="checkbox" data-group="personality" value="Brave">Brave</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Ambitious">Ambitious</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Kind">Kind</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Deceitful">Deceitful</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Calm">Calm</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Wrathful">Wrathful</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Generous">Generous</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Arrogant">Arrogant</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Curious">Curious</label></div></section>
+   <section class="creator-section"><h2>GENETIC TRAITS <small>CHOOSE UP TO 2</small></h2><div class="trait-grid">
+    <label class="trait-option"><input type="checkbox" data-group="genetic" value="Herculean">Herculean</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Genius">Genius</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Beautiful">Beautiful</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Quick">Quick</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Albino">Albino</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Robust">Robust</label></div><p id="god-note" class="god-note">Standard creation: choose up to 3 personality traits and 2 genetic traits.</p></section>
+   <button id="save-character" class="primary-action save-character">CREATE CHARACTER</button>
+  </div>
+ </div>
+</section>
+\n<script src="map-data.js"></script><script src="app.js"></script></body></html>
