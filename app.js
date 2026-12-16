@@ -70,7 +70,7 @@ function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);ctx
 function drawMapLabels(){
  const labels=[["ANATOLIA",405,239,12],["BLACK SEA",520,148,11],["MEDITERRANEAN SEA",330,305,11],["MESOPOTAMIA",580,340,12],["LEVANT",481,367,11],["EGYPT",288,439,12],["ARABIAN DESERT",532,508,11],["CYPRUS",425,338,10],["NILE",306,534,10],["TIGRIS",614,370,9],["EUPHRATES",557,390,9]];
  ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.textAlign="center";ctx.textBaseline="middle";
- for(const [t,x,y,size] of labels){ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=2/scale;ctx.strokeStyle="#eee4bd";ctx.strokeText(t,x+160,y+120);ctx.fillStyle="#403d30";ctx.fillText(t,x+160,y+120)}ctx.restore();
+ for(const [t,x,y,size] of labels){ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=2/scale;ctx.strokeStyle="#eee4bd";ctx.strokeText(t,x,y);ctx.fillStyle="#403d30";ctx.fillText(t,x,y)}ctx.restore();
 }
 function mapPoint(x,y){return{x:(x-ox)/scale-160,y:(y-oy)/scale-120}}
 function hit(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))inside=!inside}return inside}
