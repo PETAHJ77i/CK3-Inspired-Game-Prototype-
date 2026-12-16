@@ -24,18 +24,35 @@ function drawTerrain(){
  if(lat<30&&lon>30&&lon<55){col=i%3?"#b39b6f":"#d9c18a"}else if(lat>36&&lon>25&&lon<48){col=i%3?"#a6a078":"#d0bf91"}else{col=i%3?"#d4c295":"#c0aa7d"}
  m.globalAlpha=.23+(i%4)*.045;m.fillStyle=col;m.fillRect(x,y,w,h)}
  m.globalAlpha=1;
- // Soft green ribbons of fertile land along Nile and the two great rivers.
- function ribbon(points,color,width){m.beginPath();points.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.strokeStyle=color;m.lineWidth=width;m.lineCap="round";m.stroke()}
- ribbon([[31.2,31.2],[31.1,30],[31.2,28],[31.3,26],[31.4,24],[31.5,22]],"#829b68",13);
- ribbon([[38.1,37],[39,35],[40,33],[41,31],[43,29],[45,28]],"#8b9b69",10);
- ribbon([[43.7,37],[44.2,35],[44.4,33],[45,31],[46,29],[47,28]],"#8b9b69",10);
+ // Fertile ground is a quiet change in land tone, not a bright stripe.
+ function ribbon(points,color,width,alpha){m.save();m.globalAlpha=alpha;m.beginPath();points.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.strokeStyle=color;m.lineWidth=width;m.lineCap="round";m.lineJoin="round";m.stroke();m.restore()}
+ // Nile floodplain: narrow, restrained green-brown wash, with a slightly broader delta.
+ ribbon([[31.2,31.2],[31.1,30],[31.2,28],[31.3,26],[31.4,24],[31.5,22]],"#87966a",8,.34);
+ ribbon([[31.2,31.2],[31.1,30],[31.2,28],[31.3,26],[31.4,24],[31.5,22]],"#a0a47a",3,.22);
+ const delta=project(31.0,30.9);m.save();m.globalAlpha=.18;m.fillStyle="#87966a";m.beginPath();m.moveTo(delta[0]-12,delta[1]-4);m.lineTo(delta[0]+15,delta[1]-2);m.lineTo(delta[0]+18,delta[1]+7);m.lineTo(delta[0]+5,delta[1]+13);m.lineTo(delta[0]-10,delta[1]+8);m.closePath();m.fill();m.restore();
+ // Tigris-Euphrates alluvial plain: two subtle, broken washes following the river valleys.
+ ribbon([[38.1,37],[39,35],[40,33],[41,31],[43,29],[45,28]],"#87966a",7,.27);
+ ribbon([[43.7,37],[44.2,35],[44.4,33],[45,31],[46,29],[47,28]],"#87966a",7,.27);
  // Rivers use Natural Earth drainage centerlines, with a fine bright water core.
  for(const line of geo.rivers){m.beginPath();line.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.strokeStyle="#4d8791";m.lineWidth=2.1;m.lineCap="round";m.stroke();m.strokeStyle="#83aeb0";m.lineWidth=.65;m.stroke()}
- // Deliberate mountain clusters along Taurus, Zagros and the northern highlands.
- function mountain(lon,lat,s=1){const [x,y]=project(lon,lat);m.fillStyle="#8d805f";m.beginPath();m.moveTo(x-10*s,y+8*s);m.lineTo(x-2*s,y-9*s);m.lineTo(x+4*s,y-2*s);m.lineTo(x+9*s,y+8*s);m.closePath();m.fill();m.fillStyle="#e2d5ad";m.beginPath();m.moveTo(x-2*s,y-9*s);m.lineTo(x+2*s,y-1*s);m.lineTo(x-1*s,y-2*s);m.closePath();m.fill();m.fillStyle="#756e54";m.fillRect(x-9*s,y+7*s,18*s,2*s)}
- for(let i=0;i<74;i++){const lon=28+(i*37%150)/10,lat=37.4+Math.sin(i*1.7)*1.1;mountain(lon,lat,.65+(i%4)*.13)}
- for(let i=0;i<58;i++){const lon=44+(i*29%100)/10,lat=34+Math.sin(i*1.3)*2.1;mountain(lon,lat,.65+(i%3)*.18)}
- for(let i=0;i<20;i++){const lon=37+(i*19%90)/10,lat=40.5+Math.sin(i)*.6;mountain(lon,lat,.55+(i%3)*.14)}
+ // Low, connected mountain ridges. Keep the same quiet earth palette and pixel-art scale.
+ function mountainRange(points,seed=0){
+  const pts=points.map(p=>project(p[0],p[1]));
+  if(pts.length<2)return;
+  // A broken, irregular foothill band joins the peaks into one landform.
+  m.beginPath();pts.forEach((p,i)=>{const wobble=Math.sin(i*2.1+seed)*2.2;m.lineTo(p[0],p[1]+5+wobble)}); 
+  for(let i=pts.length-1;i>=0;i--){const p=pts[i],wobble=Math.sin(i*1.7+seed)*2.8;m.lineTo(p[0],p[1]+10+wobble)}
+  m.closePath();m.fillStyle="#a99a73";m.fill();
+  // A restrained dark lower edge gives the ridge a little definition without a raised or glossy look.
+  m.beginPath();pts.forEach((p,i)=>{i?m.lineTo(p[0],p[1]+8):m.moveTo(p[0],p[1]+8)});m.strokeStyle="#887b5d";m.lineWidth=1.5;m.globalAlpha=.62;m.stroke();m.globalAlpha=1;
+  // Individual peaks remain small, but overlap and share a continuous ridge line.
+  pts.forEach((p,i)=>{const h=4.5+((i*7+seed*3)%5);m.fillStyle="#bcae87";m.beginPath();m.moveTo(p[0]-7,p[1]+5);m.lineTo(p[0]-1,p[1]-h);m.lineTo(p[0]+5,p[1]+5);m.closePath();m.fill();m.fillStyle="#d8cba8";m.beginPath();m.moveTo(p[0]-1,p[1]-h);m.lineTo(p[0]+1,p[1]+1);m.lineTo(p[0]-2,p[1]);m.closePath();m.fill()});
+ }
+ // Taurus and Anatolian ranges, following the existing geography.
+ mountainRange([[27.8,38.2],[29.2,38.6],[30.7,38.4],[32.2,38.8],[33.7,38.5],[35.2,38.9],[36.7,38.5],[38.2,38.8],[39.7,38.4],[41.1,38.7],[42.2,38.3]],1);
+ mountainRange([[36.5,40.2],[38.0,40.5],[39.5,40.3],[41.0,40.6],[42.5,40.2]],2);
+ // Zagros-facing highlands: a separate, gently curving range.
+ mountainRange([[44.0,36.8],[45.0,36.2],[46.0,35.8],[47.0,35.1],[48.0,34.6],[49.0,34.0],[50.0,33.6]],3);
  // Sparse oasis groves and settlement dots, intentionally subtle at this zoom.
  for(let i=0;i<220;i++){const lon=29+seeded(i+900)*21,lat=22+seeded(i+1300)*17;const [x,y]=project(lon,lat);if(i%4===0){m.fillStyle="#6f8757";m.fillRect(x|0,y|0,3,2);m.fillRect((x+2)|0,(y-2)|0,2,2)}}
  m.restore();
