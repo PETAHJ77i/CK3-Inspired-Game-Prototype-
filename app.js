@@ -2,66 +2,67 @@ const title=document.getElementById("title-screen"),world=document.getElementByI
 const map=document.createElement("canvas");map.width=960;map.height=720;const m=map.getContext("2d");m.imageSmoothingEnabled=false;
 let vw=0,vh=0,dpr=1,scale=1,base=1,ox=0,oy=0,selected=null,pointers=new Map(),gesture=null,detailOpen="",initialized=false;
 const regions={
- egypt:{name:"Egypt",subtitle:"THE NILE VALLEY",ruler:"King Mentuhotep",title:"Ruler of Upper and Lower Egypt",culture:"Egyptian",cultureIcon:"𓂀",cultureText:"A shared language and artistic tradition shaped by the Nile, with regional identities and long-established customs.",religion:"Egyptian temple traditions",religionIcon:"☥",religionText:"A diverse religious world centered on many gods, local cults, temples, and royal religious duties.",desc:"The Nile valley forms a narrow ribbon of fertile land through the desert. Egypt is in the Middle Kingdom period.",color:"#b88a50",poly:[[145,238],[177,238],[192,290],[188,366],[171,430],[146,429],[160,365],[166,307]]},
- mesopotamia:{name:"Mesopotamia",subtitle:"THE TIGRIS & EUPHRATES",ruler:"King Ibbi-Sin",title:"A ruler of the southern city-states",culture:"Sumerian & Akkadian traditions",cultureIcon:"𒀭",cultureText:"Cities of southern Mesopotamia shared cuneiform traditions while using different languages and maintaining strong local identities.",religion:"Mesopotamian city cults",religionIcon:"✦",religionText:"City gods, temple institutions, and shared stories shaped religious life; worship varied from city to city.",desc:"The broad plains between the Tigris and Euphrates supported dense cities, irrigation, and powerful local rulers. Political control was shifting around 2000 BC.",color:"#a67c4c",poly:[[425,174],[478,167],[512,206],[505,272],[470,302],[434,275],[407,229]]},
- levant:{name:"The Levant",subtitle:"EASTERN MEDITERRANEAN",ruler:"Chief Abdi-Heba",title:"A local ruler of the coastal hills",culture:"Levantine city cultures",cultureIcon:"✥",cultureText:"A network of towns, ports, and inland communities connected by trade, shared customs, and local languages.",religion:"Local West Semitic traditions",religionIcon:"☼",religionText:"Communities honored local deities and household traditions. Religious practice varied between cities and regions.",desc:"A corridor of coastal towns, inland valleys, and trade routes linking Egypt with Anatolia and Mesopotamia.",color:"#9e895a",poly:[[300,215],[375,207],[421,250],[404,315],[349,326],[307,284]]},
- anatolia:{name:"Anatolia",subtitle:"THE ANATOLIAN PLATEAU",ruler:"King Pithana",title:"A fictional local highland ruler",culture:"Anatolian communities",cultureIcon:"✧",cultureText:"The peninsula held many communities with distinct languages and traditions. Later Hittite political power had not yet taken shape as a major empire.",religion:"Local Anatolian traditions",religionIcon:"☀",religionText:"Religious life varied across settlements and regions, with local deities, sacred places, and ritual traditions.",desc:"A highland world of mountain passes, river valleys, farming settlements, and emerging trade networks.",color:"#9b936b",poly:[[178,104],[331,87],[385,142],[359,211],[300,215],[240,185],[180,172]]},
- cyprus:{name:"Cyprus",subtitle:"ISLAND OF COPPER & SEA ROUTES",ruler:"Elder Aplu",title:"A fictional community leader",culture:"Cypriot island communities",cultureIcon:"◈",cultureText:"Island settlements were connected to Anatolia and the Levant through seafaring, exchange, and copper working.",religion:"Local island traditions",religionIcon:"✺",religionText:"The details of religious practice are uncertain; local ritual traditions likely varied between communities.",desc:"A distinct island in the eastern Mediterranean, south of Anatolia and west of the Levant, with important copper resources and maritime connections.",color:"#a88d5c",poly:[[240,211],[259,204],[282,208],[291,218],[270,227],[247,224]]}
+ egypt:{name:"Egypt",subtitle:"THE NILE VALLEY",ruler:"King Mentuhotep",title:"Ruler of Upper and Lower Egypt",culture:"Egyptian",cultureIcon:"𓂀",cultureText:"A shared language and artistic tradition shaped by the Nile, with regional identities and long-established customs.",religion:"Egyptian temple traditions",religionIcon:"☥",religionText:"A diverse religious world centered on many gods, local cults, temples, and royal religious duties.",desc:"The Nile valley forms a narrow ribbon of fertile land through the desert. Egypt is in the Middle Kingdom period.",color:"#b88a50",poly:[[132,211],[165,215],[180,251],[182,305],[178,362],[170,426],[151,425],[160,365],[164,310],[154,268]]},
+ mesopotamia:{name:"Mesopotamia",subtitle:"THE TIGRIS & EUPHRATES",ruler:"King Ibbi-Sin",title:"A ruler of the southern city-states",culture:"Sumerian & Akkadian traditions",cultureIcon:"𒀭",cultureText:"Cities of southern Mesopotamia shared cuneiform traditions while using different languages and maintaining strong local identities.",religion:"Mesopotamian city cults",religionIcon:"✦",religionText:"City gods, temple institutions, and shared stories shaped religious life; worship varied from city to city.",desc:"The broad plains between the Tigris and Euphrates supported dense cities, irrigation, and powerful local rulers. Political control was shifting around 2000 BC.",color:"#a67c4c",poly:[[342,130],[385,120],[424,140],[447,181],[450,223],[431,260],[398,273],[374,248],[356,216],[340,180]]},
+ levant:{name:"The Levant",subtitle:"EASTERN MEDITERRANEAN",ruler:"Chief Abdi-Heba",title:"A local ruler of the coastal hills",culture:"Levantine city cultures",cultureIcon:"✥",cultureText:"A network of towns, ports, and inland communities connected by trade, shared customs, and local languages.",religion:"Local West Semitic traditions",religionIcon:"☼",religionText:"Communities honored local deities and household traditions. Religious practice varied between cities and regions.",desc:"A corridor of coastal towns, inland valleys, and trade routes linking Egypt with Anatolia and Mesopotamia.",color:"#9e895a",poly:[[204,145],[247,155],[273,190],[270,226],[247,255],[219,246],[202,216],[194,183]]},
+ anatolia:{name:"Anatolia",subtitle:"THE ANATOLIAN PLATEAU",ruler:"King Pithana",title:"A fictional local highland ruler",culture:"Anatolian communities",cultureIcon:"✧",cultureText:"The peninsula held many communities with distinct languages and traditions. Later Hittite political power had not yet taken shape as a major empire.",religion:"Local Anatolian traditions",religionIcon:"☀",religionText:"Religious life varied across settlements and regions, with local deities, sacred places, and ritual traditions.",desc:"A highland world of mountain passes, river valleys, farming settlements, and emerging trade networks.",color:"#9b936b",poly:[[112,55],[175,30],[255,34],[330,58],[374,95],[355,136],[319,158],[269,160],[225,142],[178,120],[138,94]]},
+ cyprus:{name:"Cyprus",subtitle:"ISLAND OF COPPER & SEA ROUTES",ruler:"Elder Aplu",title:"A fictional community leader",culture:"Cypriot island communities",cultureIcon:"◈",cultureText:"Island settlements were connected to Anatolia and the Levant through seafaring, exchange, and copper working.",religion:"Local island traditions",religionIcon:"✺",religionText:"The details of religious practice are uncertain; local ritual traditions likely varied between communities.",desc:"A distinct island in the eastern Mediterranean, south of Anatolia and west of the Levant, with important copper resources and maritime connections.",color:"#a88d5c",poly:[[237,157],[246,151],[263,151],[278,156],[282,163],[270,169],[252,169],[239,165]]}
 };
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x|0,y|0,w|0,h|0)}
 function poly(c,p,col){c.fillStyle=col;c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill()}
 function line(c,pts,col,w=2){c.strokeStyle=col;c.lineWidth=w;c.lineJoin="round";c.lineCap="round";c.beginPath();pts.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.stroke()}
 function label(s,x,y,size=8,col="#514a35"){m.fillStyle=col;m.font="bold "+size+"px monospace";m.textAlign="center";m.fillText(s,x,y)}
 function drawWorld(){
- const c=m;c.clearRect(0,0,960,720);rect(c,0,0,960,720,"#5b929b");c.save();c.translate(160,120);rect(c,0,0,640,480,"#6ca5ad");
- // Coastline silhouette of northeast Africa, Arabia, Anatolia and western Asia
- poly(c,[[0,0],[640,0],[640,300],[610,315],[583,305],[560,326],[535,318],[512,350],[480,357],[455,389],[425,405],[393,399],[367,418],[338,402],[312,420],[284,402],[262,381],[238,380],[217,350],[194,337],[180,309],[155,300],[133,276],[115,248],[95,235],[72,220],[50,201],[32,170],[0,157]],"#e8dfa9");
- // Arabian peninsula / desert
- poly(c,[[295,276],[348,263],[397,281],[440,319],[470,380],[450,442],[412,480],[275,480],[253,435],[238,385],[260,341]],"#d5bd87");
- // North African Sahara
- poly(c,[[0,208],[90,222],[125,253],[160,292],[190,340],[222,388],[250,480],[0,480]],"#d9c18b");
- // Anatolian highlands
- poly(c,[[115,78],[168,53],[235,57],[289,75],[343,91],[377,124],[361,170],[327,204],[273,199],[230,178],[178,177],[139,146]],"#b9a879");
- // Zagros and Taurus mountain ridges, tiny pixel clusters
- for(let i=0;i<44;i++){let x=145+(i*37)%240,y=79+(i*23)%113;rect(c,x,y,6,3,"#968765");rect(c,x+2,y-3,3,3,"#cfc08f");rect(c,x+1,y+3,5,2,"#a7956b")}
- for(let i=0;i<28;i++){let x=390+(i*29)%110,y=155+(i*17)%95;rect(c,x,y,6,3,"#9b8b66");rect(c,x+2,y-3,3,3,"#d1c08d")}
- // Mediterranean, Black Sea, Caspian remain blue; create bays/inlets by water overlay
- poly(c,[[0,125],[40,131],[75,142],[100,154],[127,165],[159,175],[190,181],[222,190],[245,204],[273,213],[298,219],[325,223],[348,235],[363,252],[353,267],[331,260],[310,248],[287,241],[265,230],[239,218],[212,210],[184,202],[155,195],[127,188],[100,179],[72,169],[45,159],[0,151]],"#6ca5ad");
- // Aegean and Black Sea
- poly(c,[[100,0],[277,0],[303,18],[287,42],[258,51],[230,44],[207,34],[178,43],[149,34],[126,22]],"#6ca5ad");
- poly(c,[[278,0],[442,0],[469,26],[452,55],[417,66],[382,55],[351,47],[319,31]],"#6ca5ad");
- // Red Sea
- poly(c,[[188,301],[202,313],[216,344],[225,378],[237,416],[246,452],[240,480],[222,480],[220,445],[207,410],[197,375],[185,342]],"#6ca5ad");
- // Persian Gulf
- poly(c,[[442,295],[461,301],[474,323],[469,348],[454,339],[444,318]],"#6ca5ad");
- // Nile delta and river
- poly(c,[[166,240],[153,221],[138,209],[142,202],[159,213],[174,204],[182,211],[168,226]],"#6ca5ad");
- line(c,[[160,214],[171,244],[175,276],[178,312],[171,350],[161,390],[153,435]],"#397e91",3);
- // Euphrates and Tigris
- line(c,[[384,156],[389,177],[401,194],[399,216],[412,237],[413,260],[426,282],[423,302]],"#397e91",3);
- line(c,[[426,153],[419,174],[429,194],[424,214],[437,234],[439,252],[449,274],[451,292]],"#397e91",3);
- // Jordan, Orontes
- line(c,[[325,216],[320,236],[324,253],[320,271],[326,291]],"#397e91",2);
- line(c,[[293,192],[300,208],[296,224],[303,238]],"#397e91",2);
- // Rivers of Anatolia, smaller
- line(c,[[220,135],[240,147],[258,152],[270,168]],"#5795a0",2);
- // Fertile areas with pixel-field textures
- poly(c,[[151,208],[172,211],[186,229],[179,260],[164,250],[145,228]],"#9cb47a");
- poly(c,[[370,177],[402,174],[425,203],[440,243],[424,269],[400,254],[384,222]],"#a5b57a");
- poly(c,[[308,214],[326,214],[344,233],[339,259],[321,253],[308,236]],"#a4b77c");
- for(let i=0;i<95;i++){let x=(i*71+13)%640,y=(i*43+7)%480;if((x<190&&y>205)||(x>365&&x<460&&y>170&&y<290)||(x>300&&x<350&&y>215&&y<265)){rect(c,x,y,3,2,i%2?"#b8c185":"#879e69")}}
- // scrub, oasis, palms
- for(let i=0;i<60;i++){let x=(i*83+17)%630,y=(i*47+23)%470;if((x<250&&y>210)||(x>270&&y>270)){rect(c,x,y,2,5,"#806b45");rect(c,x-2,y-2,6,3,"#82935c")}}
- // island of Cyprus
- poly(c,[[242,213],[257,207],[278,210],[286,217],[269,224],[249,222]],"#d8c28f");
- // Crete and Aegean islands
- poly(c,[[184,211],[204,209],[217,214],[202,219]],"#d8c28f");rect(c,232,220,5,3,"#d8c28f");rect(c,248,228,4,3,"#d8c28f");rect(c,263,236,4,3,"#d8c28f");
-
- // political/region outlines are intentionally approximate selection zones, not claimed ancient borders
+ const c=m;c.clearRect(0,0,960,720);rect(c,0,0,960,720,"#477f91");c.save();c.translate(160,120);rect(c,0,0,640,480,"#6b9ca2");
+ // Geographic reconstruction, north at top: Anatolia north, Levant west,
+ // Mesopotamia inland, Egypt southwest, Arabian Peninsula south.
+ poly(c,[[0,0],[640,0],[640,260],[616,273],[602,292],[580,303],[563,328],[545,350],[521,372],[498,392],[474,410],[450,427],[426,441],[402,450],[374,458],[350,470],[326,480],[0,480]],"#d9c99b");
+ // North African coast and Nile delta.
+ poly(c,[[0,190],[42,194],[80,199],[112,205],[142,211],[164,216],[184,220],[194,235],[185,250],[168,258],[153,260],[139,252],[121,247],[100,241],[78,236],[50,231],[24,226],[0,222]],"#d9c99b");
+ poly(c,[[171,252],[188,250],[204,261],[213,278],[205,293],[191,285],[181,270]],"#d9c99b");
+ // Anatolia and its Aegean-facing peninsula.
+ poly(c,[[92,0],[410,0],[424,26],[406,47],[390,68],[371,84],[357,105],[341,126],[317,145],[293,158],[269,165],[242,160],[220,149],[196,145],[176,132],[157,117],[139,103],[119,84],[103,63],[91,39]],"#cbb98a");
+ poly(c,[[90,0],[133,0],[142,20],[132,39],[120,56],[108,72],[96,87],[83,101],[68,110],[53,107],[47,95],[60,79],[69,59],[77,37]],"#cbb98a");
+ // Levant and inland Syrian plateau.
+ poly(c,[[185,145],[213,139],[236,148],[254,166],[267,188],[272,212],[262,234],[247,251],[226,257],[208,246],[198,226],[191,202],[184,178]],"#d9c99b");
+ // Mesopotamian plain, northern Iraq, Zagros foothills and Iranian plateau.
+ poly(c,[[334,120],[376,105],[420,104],[461,116],[485,140],[495,169],[486,197],[470,223],[453,248],[431,264],[408,259],[389,241],[376,220],[358,199],[344,176],[333,151]],"#d9c99b");
+ poly(c,[[470,0],[640,0],[640,260],[613,273],[588,258],[566,240],[545,216],[526,190],[512,166],[496,144],[480,119],[464,94],[451,68]],"#c9b78b");
+ // Arabia is a peninsula below Mesopotamia, bounded by the Red Sea and Persian Gulf.
+ poly(c,[[208,258],[229,246],[256,249],[282,257],[309,269],[337,275],[365,282],[392,291],[419,300],[444,309],[468,316],[488,329],[501,350],[494,375],[478,398],[458,421],[435,444],[411,465],[388,480],[268,480],[254,457],[245,431],[235,404],[225,376],[216,349],[207,322],[199,294]],"#d2bd8d");
+ poly(c,[[258,223],[291,214],[324,220],[350,235],[373,254],[390,276],[368,289],[340,282],[312,272],[286,261],[264,247]],"#cdb787");
+ // Black Sea, Caspian Sea, Mediterranean, Red Sea, Persian Gulf, Gulf of Oman.
+ poly(c,[[104,0],[278,0],[300,13],[287,30],[261,39],[238,34],[217,24],[195,34],[172,27],[153,14],[130,20]],"#6b9ca2");
+ poly(c,[[280,0],[424,0],[442,16],[431,34],[408,42],[381,36],[358,25],[331,22],[307,14]],"#6b9ca2");
+ poly(c,[[550,0],[640,0],[640,153],[622,159],[601,149],[588,129],[575,109],[562,85],[550,60],[543,35]],"#6b9ca2");
+ poly(c,[[0,90],[34,100],[58,115],[82,131],[105,146],[127,159],[149,171],[170,181],[190,192],[207,207],[218,222],[211,237],[194,236],[181,222],[163,212],[143,202],[122,190],[101,177],[80,163],[59,148],[38,133],[18,119],[0,110]],"#477f91");
+ poly(c,[[186,247],[197,251],[207,267],[216,291],[224,319],[233,348],[243,379],[251,411],[256,445],[251,480],[237,480],[236,448],[228,417],[220,385],[211,354],[203,324],[194,295],[183,270]],"#477f91");
+ poly(c,[[457,263],[474,261],[490,273],[501,291],[497,309],[484,315],[474,299],[466,283]],"#477f91");
+ poly(c,[[488,319],[508,328],[530,347],[552,366],[576,385],[601,405],[628,425],[640,439],[640,480],[602,480],[579,459],[556,438],[534,417],[515,395],[498,371],[483,348]],"#477f91");
+ // Taurus, Zagros and Caucasus relief.
+ for(let i=0;i<42;i++){let x=128+(i*31)%255,y=58+(i*19)%98;rect(c,x,y,7,3,"#8c805e");rect(c,x+2,y-4,4,4,"#eee0b5");rect(c,x+1,y+3,6,2,"#a69670")}
+ for(let i=0;i<35;i++){let x=420+(i*23)%116,y=90+(i*29)%180;rect(c,x,y,7,3,"#8b7958");rect(c,x+2,y-4,4,4,"#e7d7ac");rect(c,x+1,y+3,6,2,"#a39168")}
+ for(let i=0;i<18;i++){let x=390+(i*17)%150,y=24+(i*13)%45;rect(c,x,y,7,3,"#8b7958");rect(c,x+2,y-3,4,3,"#e7d7ac")}
+ // Nile and delta branches.
+ line(c,[[157,216],[148,204],[133,198]],"#397e91",3);line(c,[[157,216],[169,202],[181,195]],"#397e91",3);
+ line(c,[[157,216],[160,249],[166,281],[172,314],[176,348],[174,383],[169,420],[168,458]],"#397e91",4);
+ // Euphrates west of Tigris; both flow southeast toward the Persian Gulf.
+ line(c,[[358,102],[364,126],[358,149],[369,170],[365,191],[378,211],[377,232],[391,250],[393,272],[405,290]],"#397e91",3);
+ line(c,[[402,104],[410,126],[408,148],[419,169],[416,190],[430,210],[433,230],[443,249],[447,268],[455,285]],"#397e91",3);
+ line(c,[[386,176],[397,187],[407,191],[416,188]],"#5795a0",2);line(c,[[463,193],[452,209],[444,224],[443,240]],"#5795a0",2);
+ line(c,[[235,172],[232,190],[239,207],[235,225],[242,240]],"#397e91",2);line(c,[[257,147],[252,163],[258,180],[255,195]],"#5795a0",2);
+ // Fertile river corridors stay narrow against the surrounding drylands.
+ poly(c,[[148,199],[161,202],[169,221],[174,250],[177,283],[174,317],[169,350],[163,382],[158,417],[151,451],[143,451],[151,414],[156,381],[161,348],[164,315],[163,281],[158,248],[151,222]],"#91aa72");
+ poly(c,[[349,119],[364,122],[369,147],[378,169],[384,191],[393,214],[405,238],[417,258],[409,269],[393,248],[381,226],[370,203],[359,179],[350,155]],"#9caf76");
+ poly(c,[[394,120],[407,124],[416,148],[424,171],[434,194],[446,219],[454,244],[446,255],[432,232],[422,209],[412,184],[403,159]],"#9caf76");
+ for(let i=0;i<100;i++){let x=(i*67+13)%640,y=(i*43+7)%480;if((x>142&&x<190&&y>195)||(x>350&&x<465&&y>115&&y<280))rect(c,x,y,3,2,i%2?"#b8c185":"#789365")}
+ for(let i=0;i<90;i++){let x=(i*83+17)%630,y=(i*47+23)%470;if((x<130&&y>240)||(x>250&&y>300)||(x>500&&y>200)){rect(c,x,y,2,5,"#806b45");rect(c,x-2,y-2,6,3,"#82935c")}}
+ // Cyprus is a distinct island south of Anatolia, offshore west of the Levant.
+ poly(c,[[237,157],[246,151],[263,151],[278,156],[282,163],[270,169],[252,169],[239,165]],"#d8c28f");
+ poly(c,[[111,153],[128,151],[141,155],[132,160],[116,159]],"#d8c28f");rect(c,151,163,5,3,"#d8c28f");rect(c,174,174,4,3,"#d8c28f");rect(c,195,182,4,3,"#d8c28f");
  Object.entries(regions).forEach(([key,r])=>{const p=r.poly;c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.strokeStyle=selected===key?"#f5d47f":"#85764e";c.lineWidth=selected===key?3:1;c.setLineDash(selected===key?[]:[4,3]);c.stroke();c.setLineDash([]);if(selected===key){c.fillStyle="#f1ca6a33";c.fill()}});
- // villages as small pixel clusters
- const towns=[[168,238],[181,249],[392,199],[415,225],[322,250],[299,277],[228,150],[268,162],[305,177]];
- towns.forEach(([x,y],i)=>{rect(c,x,y,5,5,"#9e5036");rect(c,x+1,y-3,3,3,"#e5d4a1");rect(c,x-2,y+5,9,2,"#72543c")});
+ const towns=[[166,229],[172,248],[370,181],[392,205],[422,217],[244,183],[262,196],[299,224],[324,240]];
+ towns.forEach(([x,y])=>{rect(c,x,y,5,5,"#9e5036");rect(c,x+1,y-3,3,3,"#e5d4a1");rect(c,x-2,y+5,9,2,"#72543c")});
  c.restore();
 }
 function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);ctx.imageSmoothingEnabled=false;base=Math.max(vw/map.width,vh/map.height);if(!initialized){scale=base;ox=(vw-map.width*scale)/2;oy=(vh-map.height*scale)/2;initialized=true}else{scale=Math.max(scale,base)}clamp();render()}
