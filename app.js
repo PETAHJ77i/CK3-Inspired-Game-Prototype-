@@ -69,7 +69,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeig
 function clamp(){const w=map.width*scale,h=map.height*scale;if(w<=vw)ox=(vw-w)/2;else ox=Math.min(0,Math.max(vw-w,ox));if(h<=vh)oy=(vh-h)/2;else oy=Math.min(0,Math.max(vh-h,oy))}
 function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);ctx.fillStyle="#5b929b";ctx.fillRect(0,0,vw,vh);ctx.imageSmoothingEnabled=false;ctx.drawImage(map,ox,oy,map.width*scale,map.height*scale);drawMapLabels()}
 function drawMapLabels(){
- const labels=[["ANATOLIA",405,239,12],["BLACK SEA",520,148,11],["MEDITERRANEAN SEA",330,305,11],["MESOPOTAMIA",580,340,12],["LEVANT",481,367,11],["EGYPT",288,439,12],["ARABIAN DESERT",532,508,11],["CYPRUS",425,338,10],["NILE",306,534,10],["TIGRIS",614,370,9],["EUPHRATES",557,390,9]];
+ const labels=[["ANATOLIA",405,205,12],["BLACK SEA",510,136,11],["MEDITERRANEAN SEA",235,285,11],["MESOPOTAMIA",565,328,12],["LEVANT",390,345,11],["EGYPT",315,450,12],["ARABIAN DESERT",520,510,11],["CYPRUS",420,278,10],["NILE",326,495,10],["TIGRIS",598,310,9],["EUPHRATES",535,320,9]];
  ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.textAlign="center";ctx.textBaseline="middle";
  for(const [t,x,y,size] of labels){ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=2/scale;ctx.strokeStyle="#eee4bd";ctx.strokeText(t,x,y);ctx.fillStyle="#403d30";ctx.fillText(t,x,y)}ctx.restore();
 }
