@@ -23,3 +23,6 @@ Then visit `http://localhost:8000`.
 
 ## Historical framing
 The map represents regions and cultural/political landscapes around 2000 BC. It does not project modern nation-state borders or identities onto the Bronze Age. Labels and boundaries are approximate where evidence is uncertain.
+
+## Geographic data
+The rebuilt physical basemap in `map-data.js` is derived from [Natural Earth 1:10m Physical Vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/), including land polygons, islands, and river/lake centerlines. Natural Earth provides modern physical geography as a geographic reference; it is not used as a source for Bronze Age political borders or settlement claims. The game's visual terrain treatment is rendered separately from these geographic outlines.
