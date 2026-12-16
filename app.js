@@ -1,114 +1,91 @@
-const title=document.getElementById("title-screen");
-const mapScreen=document.getElementById("map-screen");
-const mapCanvas=document.getElementById("world-map");
-const ctx=mapCanvas.getContext("2d");
-const titleCanvas=document.getElementById("title-canvas");
-const tctx=titleCanvas.getContext("2d");
-let zoom=1,panX=0,panY=0,drag=null,selected=null;
-
-function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
-function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
-function pixelText(c,text,x,y,size,color,align="center"){c.fillStyle=color;c.font="bold "+size+"px monospace";c.textAlign=align;c.fillText(text,x,y)}
-function drawTitle(){
- const c=tctx;c.clearRect(0,0,320,180);
- rect(c,0,0,320,180,"#d5a66b");rect(c,0,0,320,68,"#c98e5e");
- for(let i=0;i<35;i++){rect(c,(i*47)%320,(i*19)%52,2,2,"#f0c987")}
- rect(c,0,68,320,112,"#527d78");rect(c,0,104,320,76,"#3c6966");
- poly(c,[[0,100],[45,65],[90,95],[135,58],[180,100],[225,68],[275,96],[320,73],[320,140],[0,140]],"#887c58");
- poly(c,[[0,112],[50,82],[100,115],[150,75],[200,114],[250,82],[320,115],[320,155],[0,155]],"#9c9664");
- rect(c,0,145,320,35,"#416b55");
- for(let i=0;i<32;i++){let x=(i*73)%320,y=138+(i*17)%38;rect(c,x,y,5,8,"#314f40");rect(c,x-3,y-4,11,6,"#54744b")}
- // ziggurat
- rect(c,225,85,43,45,"#a77a4d");rect(c,218,78,57,9,"#c29a5c");rect(c,230,68,33,10,"#d0a96b");rect(c,238,58,17,10,"#d0a96b");
- rect(c,246,45,3,13,"#584a37");rect(c,242,43,11,3,"#e1bd77");
- // river glint
- for(let i=0;i<15;i++)rect(c,(i*29)%320,158+(i%3)*4,13,2,"#82aaa0");
-}
+const title=document.getElementById("title-screen"),world=document.getElementById("world-screen"),canvas=document.getElementById("world-map"),ctx=canvas.getContext("2d");
+const map=document.createElement("canvas");map.width=640;map.height=480;const m=map.getContext("2d");m.imageSmoothingEnabled=false;
+let vw=0,vh=0,dpr=1,scale=1,base=1,ox=0,oy=0,selected=null,pointers=new Map(),gesture=null,detailOpen="";
 const regions={
- anatolia:{name:"Anatolia",era:"HIGHLANDS & PLATEAUS",people:"Many communities and competing local powers",desc:"High plateaus, mountain routes, farming communities, and metalworking traditions connected Anatolia to the Aegean and northern Syria. Around 2000 BC, it was not one unified state.",context:"Trade in metals, timber, textiles, and crafted goods linked communities across difficult terrain.",note:"The later Hittite kingdom had not yet emerged as the major power familiar from the second millennium.",points:[[50,25],[230,18],[286,60],[265,118],[175,132],[76,100]]},
- mesopotamia:{name:"Mesopotamia",era:"THE LAND BETWEEN RIVERS",people:"City-states and kingdoms of southern and northern Mesopotamia",desc:"The Tigris and Euphrates supported dense settlements, irrigated fields, cities, temples, and palace institutions. Around 2000 BC, southern Mesopotamia was changing after the Ur III state.",context:"Writing, administration, long-distance trade, and monumental religious institutions shaped urban life.",note:"Political control shifted over time; this was not one unified nation.",points:[[286,60],[390,52],[462,102],[435,182],[355,175],[265,118]]},
- levant:{name:"The Levant",era:"COASTAL ROUTES & INLAND CITIES",people:"City-states, towns, pastoral communities, and trading networks",desc:"The eastern Mediterranean corridor connected Egypt, Anatolia, and Mesopotamia. Ports, fortified towns, farming villages, and pastoral groups occupied varied landscapes.",context:"Caravan routes and sea travel carried goods, people, languages, and ideas between larger powers.",note:"The region contained many local identities and political centers, not a single state.",points:[[205,130],[286,118],[355,175],[325,222],[240,213],[190,170]]},
- egypt:{name:"Egypt & the Nile Valley",era:"THE KINGDOM OF THE NILE",people:"Communities within the Middle Kingdom of Egypt",desc:"The Nile's annual flood sustained farming settlements along a narrow green corridor bordered by desert. Around 2000 BC, Egypt was in the Middle Kingdom.",context:"The river was the main route for movement, communication, agriculture, and royal administration.",note:"The map simplifies a long, varied river valley and its changing regional centers.",points:[[88,165],[190,170],[218,235],[190,305],[104,305],[60,240]]},
- cyprus:{name:"Cyprus & the Eastern Mediterranean",era:"ISLANDS, COPPER & SEA ROUTES",people:"Island communities connected to wider maritime networks",desc:"Cyprus lay between the Aegean, Anatolia, and the Levant. Copper resources and coastal settlements made it important to eastern Mediterranean exchange.",context:"Seafaring connected island communities to merchants and settlements across the region.",note:"Its political organization around 2000 BC is not fully known; it should not be treated as one centralized kingdom.",points:[[218,155],[251,146],[272,155],[255,166],[224,166]]}
+ egypt:{name:"Egypt",subtitle:"THE NILE VALLEY",ruler:"King Mentuhotep",title:"Ruler of Upper and Lower Egypt",culture:"Egyptian",cultureIcon:"𓂀",cultureText:"A shared language and artistic tradition shaped by the Nile, with regional identities and long-established customs.",religion:"Egyptian temple traditions",religionIcon:"☥",religionText:"A diverse religious world centered on many gods, local cults, temples, and royal religious duties.",desc:"The Nile valley forms a narrow ribbon of fertile land through the desert. Egypt is in the Middle Kingdom period.",color:"#b88a50",poly:[[145,238],[177,238],[192,290],[188,366],[171,430],[146,429],[160,365],[166,307]]},
+ mesopotamia:{name:"Mesopotamia",subtitle:"THE TIGRIS & EUPHRATES",ruler:"King Ibbi-Sin",title:"A ruler of the southern city-states",culture:"Sumerian & Akkadian traditions",cultureIcon:"𒀭",cultureText:"Cities of southern Mesopotamia shared cuneiform traditions while using different languages and maintaining strong local identities.",religion:"Mesopotamian city cults",religionIcon:"✦",religionText:"City gods, temple institutions, and shared stories shaped religious life; worship varied from city to city.",desc:"The broad plains between the Tigris and Euphrates supported dense cities, irrigation, and powerful local rulers. Political control was shifting around 2000 BC.",color:"#a67c4c",poly:[[425,174],[478,167],[512,206],[505,272],[470,302],[434,275],[407,229]]},
+ levant:{name:"The Levant",subtitle:"EASTERN MEDITERRANEAN",ruler:"Chief Abdi-Heba",title:"A local ruler of the coastal hills",culture:"Levantine city cultures",cultureIcon:"✥",cultureText:"A network of towns, ports, and inland communities connected by trade, shared customs, and local languages.",religion:"Local West Semitic traditions",religionIcon:"☼",religionText:"Communities honored local deities and household traditions. Religious practice varied between cities and regions.",desc:"A corridor of coastal towns, inland valleys, and trade routes linking Egypt with Anatolia and Mesopotamia.",color:"#9e895a",poly:[[300,215],[375,207],[421,250],[404,315],[349,326],[307,284]]},
+ anatolia:{name:"Anatolia",subtitle:"THE ANATOLIAN PLATEAU",ruler:"King Pithana",title:"A fictional local highland ruler",culture:"Anatolian communities",cultureIcon:"✧",cultureText:"The peninsula held many communities with distinct languages and traditions. Later Hittite political power had not yet taken shape as a major empire.",religion:"Local Anatolian traditions",religionIcon:"☀",religionText:"Religious life varied across settlements and regions, with local deities, sacred places, and ritual traditions.",desc:"A highland world of mountain passes, river valleys, farming settlements, and emerging trade networks.",color:"#9b936b",poly:[[178,104],[331,87],[385,142],[359,211],[300,215],[240,185],[180,172]]},
+ cyprus:{name:"Cyprus",subtitle:"ISLAND OF COPPER & SEA ROUTES",ruler:"Elder Aplu",title:"A fictional community leader",culture:"Cypriot island communities",cultureIcon:"◈",cultureText:"Island settlements were connected to Anatolia and the Levant through seafaring, exchange, and copper working.",religion:"Local island traditions",religionIcon:"✺",religionText:"The details of religious practice are uncertain; local ritual traditions likely varied between communities.",desc:"A strategically placed island in the eastern Mediterranean, with important copper resources and maritime connections.",color:"#a88d5c",poly:[[263,273],[292,267],[307,278],[289,290],[265,287]]}
 };
-function drawTerrain(){
- const c=ctx;
- rect(c,0,0,480,320,"#5a9290");
- // sea tile flecks
- for(let y=8;y<320;y+=17)for(let x=(y%2)*9;x<480;x+=29)rect(c,x,y,7,2,"#79aaa0");
- // main land
- poly(c,[[0,0],[480,0],[480,185],[450,197],[420,190],[390,205],[350,190],[320,210],[285,192],[250,207],[220,188],[180,200],[150,180],[110,190],[80,165],[45,175],[0,155]],"#d6c18d");
- // desert south and Arabia
- poly(c,[[0,160],[50,166],[88,190],[110,220],[145,242],[175,250],[205,240],[230,260],[270,247],[300,265],[340,245],[385,250],[430,225],[480,220],[480,320],[0,320]],"#c7a36e");
- // highlands
- poly(c,[[30,18],[210,12],[286,48],[266,105],[190,130],[80,103],[30,65]],"#b69e70");
- // hills pixel ridges
- for(let i=0;i<17;i++){let x=45+(i*41)%220,y=28+(i*23)%75;rect(c,x,y,11,4,"#8c805c");rect(c,x+3,y-4,5,4,"#a99a6e");rect(c,x+4,y+4,10,3,"#c5ad7c")}
- for(let i=0;i<14;i++){let x=300+(i*31)%160,y=70+(i*19)%100;rect(c,x,y,9,4,"#aa9366");rect(c,x+2,y-4,5,4,"#c0a879")}
- // fertile riverlands
- poly(c,[[302,70],[328,85],[350,122],[367,155],[350,188],[330,210],[315,195],[340,160],[326,126],[310,100]],"#9eae70");
- poly(c,[[120,180],[155,185],[180,218],[170,268],[150,298],[130,284],[145,245],[135,215]],"#8eaa70");
- // river Tigris/Euphrates
- poly(c,[[340,65],[347,80],[344,102],[360,121],[359,143],[374,164],[363,180],[351,164],[347,143],[335,125],[338,105],[330,86]],"#4f9294");
- poly(c,[[385,70],[376,90],[383,112],[375,130],[388,151],[376,174],[365,190],[355,182],[370,155],[360,130],[369,109],[361,88],[369,73]],"#4f9294");
- // Nile and delta
- poly(c,[[150,312],[145,280],[151,250],[145,220],[135,194],[142,180],[154,193],[159,220],[163,250],[158,281],[162,312]],"#4f9294");
- poly(c,[[142,187],[124,170],[108,163],[118,158],[143,174],[160,160],[169,166],[155,184]],"#4f9294");
- // coastline islands and Cyprus
- poly(c,[[235,185],[255,181],[274,187],[262,193],[241,192]],"#d5bd84");
- rect(c,205,166,7,3,"#d5bd84");rect(c,224,176,5,3,"#d5bd84");rect(c,284,185,5,3,"#d5bd84");
- // pixel forests and palms
- for(let i=0;i<36;i++){let x=(i*67+22)%470,y=18+(i*37)%270;if((x<285&&y<145)||(x>290&&y<205)||(x<180&&y>190)){rect(c,x,y,3,8,"#725b3d");rect(c,x-4,y-5,11,7,"#657b4c");rect(c,x-2,y-9,7,5,"#7e9256")}}
- // desert rock dots
- for(let i=0;i<55;i++){let x=(i*59+17)%480,y=210+(i*31)%105;rect(c,x,y,3,2,"#b28c5d")}
- // region boundaries subtle
- c.strokeStyle="#806d4b";c.lineWidth=1;c.setLineDash([3,3]);
- Object.values(regions).forEach(r=>{c.beginPath();r.points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.stroke()});
- c.setLineDash([]);
+function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x|0,y|0,w|0,h|0)}
+function poly(c,p,col){c.fillStyle=col;c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill()}
+function line(c,pts,col,w=2){c.strokeStyle=col;c.lineWidth=w;c.lineJoin="round";c.lineCap="round";c.beginPath();pts.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.stroke()}
+function label(s,x,y,size=8,col="#514a35"){m.fillStyle=col;m.font="bold "+size+"px monospace";m.textAlign="center";m.fillText(s,x,y)}
+function drawWorld(){
+ const c=m;c.clearRect(0,0,640,480);rect(c,0,0,640,480,"#6ca5ad");
+ // Coastline silhouette of northeast Africa, Arabia, Anatolia and western Asia
+ poly(c,[[0,0],[640,0],[640,300],[610,315],[583,305],[560,326],[535,318],[512,350],[480,357],[455,389],[425,405],[393,399],[367,418],[338,402],[312,420],[284,402],[262,381],[238,380],[217,350],[194,337],[180,309],[155,300],[133,276],[115,248],[95,235],[72,220],[50,201],[32,170],[0,157]],"#e8dfa9");
+ // Arabian peninsula / desert
+ poly(c,[[295,276],[348,263],[397,281],[440,319],[470,380],[450,442],[412,480],[275,480],[253,435],[238,385],[260,341]],"#d5bd87");
+ // North African Sahara
+ poly(c,[[0,208],[90,222],[125,253],[160,292],[190,340],[222,388],[250,480],[0,480]],"#d9c18b");
+ // Anatolian highlands
+ poly(c,[[115,78],[168,53],[235,57],[289,75],[343,91],[377,124],[361,170],[327,204],[273,199],[230,178],[178,177],[139,146]],"#b9a879");
+ // Zagros and Taurus mountain ridges, tiny pixel clusters
+ for(let i=0;i<44;i++){let x=145+(i*37)%240,y=79+(i*23)%113;rect(c,x,y,6,3,"#968765");rect(c,x+2,y-3,3,3,"#cfc08f");rect(c,x+1,y+3,5,2,"#a7956b")}
+ for(let i=0;i<28;i++){let x=390+(i*29)%110,y=155+(i*17)%95;rect(c,x,y,6,3,"#9b8b66");rect(c,x+2,y-3,3,3,"#d1c08d")}
+ // Mediterranean, Black Sea, Caspian remain blue; create bays/inlets by water overlay
+ poly(c,[[0,125],[40,131],[75,142],[100,154],[127,165],[159,175],[190,181],[222,190],[245,204],[273,213],[298,219],[325,223],[348,235],[363,252],[353,267],[331,260],[310,248],[287,241],[265,230],[239,218],[212,210],[184,202],[155,195],[127,188],[100,179],[72,169],[45,159],[0,151]],"#6ca5ad");
+ // Aegean and Black Sea
+ poly(c,[[100,0],[277,0],[303,18],[287,42],[258,51],[230,44],[207,34],[178,43],[149,34],[126,22]],"#6ca5ad");
+ poly(c,[[278,0],[442,0],[469,26],[452,55],[417,66],[382,55],[351,47],[319,31]],"#6ca5ad");
+ // Red Sea
+ poly(c,[[188,301],[202,313],[216,344],[225,378],[237,416],[246,452],[240,480],[222,480],[220,445],[207,410],[197,375],[185,342]],"#6ca5ad");
+ // Persian Gulf
+ poly(c,[[442,295],[461,301],[474,323],[469,348],[454,339],[444,318]],"#6ca5ad");
+ // Nile delta and river
+ poly(c,[[166,240],[153,221],[138,209],[142,202],[159,213],[174,204],[182,211],[168,226]],"#6ca5ad");
+ line(c,[[160,214],[171,244],[175,276],[178,312],[171,350],[161,390],[153,435]],"#397e91",3);
+ // Euphrates and Tigris
+ line(c,[[384,156],[389,177],[401,194],[399,216],[412,237],[413,260],[426,282],[423,302]],"#397e91",3);
+ line(c,[[426,153],[419,174],[429,194],[424,214],[437,234],[439,252],[449,274],[451,292]],"#397e91",3);
+ // Jordan, Orontes
+ line(c,[[325,216],[320,236],[324,253],[320,271],[326,291]],"#397e91",2);
+ line(c,[[293,192],[300,208],[296,224],[303,238]],"#397e91",2);
+ // Rivers of Anatolia, smaller
+ line(c,[[220,135],[240,147],[258,152],[270,168]],"#5795a0",2);
+ // Fertile areas with pixel-field textures
+ poly(c,[[151,208],[172,211],[186,229],[179,260],[164,250],[145,228]],"#9cb47a");
+ poly(c,[[370,177],[402,174],[425,203],[440,243],[424,269],[400,254],[384,222]],"#a5b57a");
+ poly(c,[[308,214],[326,214],[344,233],[339,259],[321,253],[308,236]],"#a4b77c");
+ for(let i=0;i<95;i++){let x=(i*71+13)%640,y=(i*43+7)%480;if((x<190&&y>205)||(x>365&&x<460&&y>170&&y<290)||(x>300&&x<350&&y>215&&y<265)){rect(c,x,y,3,2,i%2?"#b8c185":"#879e69")}}
+ // scrub, oasis, palms
+ for(let i=0;i<60;i++){let x=(i*83+17)%630,y=(i*47+23)%470;if((x<250&&y>210)||(x>270&&y>270)){rect(c,x,y,2,5,"#806b45");rect(c,x-2,y-2,6,3,"#82935c")}}
+ // island of Cyprus
+ poly(c,[[270,270],[284,263],[305,267],[313,276],[296,283],[278,281]],"#d8c28f");
+ // Crete and Aegean islands
+ poly(c,[[184,211],[204,209],[217,214],[202,219]],"#d8c28f");rect(c,232,220,5,3,"#d8c28f");rect(c,248,228,4,3,"#d8c28f");rect(c,263,236,4,3,"#d8c28f");
+ // map label texts
+ label("ANATOLIA",245,119,10);label("BLACK SEA",360,28,8,"#d3e1c4");label("MEDITERRANEAN SEA",170,185,8,"#d3e1c4");label("MESOPOTAMIA",420,220,9);label("LEVANT",321,247,8);label("EGYPT",128,319,9);label("ARABIAN DESERT",372,388,8);label("CYPRUS",291,295,7);label("NILE",146,414,7,"#d3e1c4");label("TIGRIS",454,250,7,"#d3e1c4");label("EUPHRATES",397,270,7,"#d3e1c4");
+ // political/region outlines are intentionally approximate selection zones, not claimed ancient borders
+ Object.entries(regions).forEach(([key,r])=>{const p=r.poly;c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.strokeStyle=selected===key?"#f5d47f":"#85764e";c.lineWidth=selected===key?3:1;c.setLineDash(selected===key?[]:[4,3]);c.stroke();c.setLineDash([]);if(selected===key){c.fillStyle="#f1ca6a33";c.fill()}});
+ // villages as small pixel clusters
+ const towns=[[168,238],[181,249],[392,199],[415,225],[322,250],[299,277],[228,150],[268,162],[305,177]];
+ towns.forEach(([x,y],i)=>{rect(c,x,y,5,5,"#9e5036");rect(c,x+1,y-3,3,3,"#e5d4a1");rect(c,x-2,y+5,9,2,"#72543c")});
 }
-function drawMap(){
- ctx.clearRect(0,0,480,320);ctx.save();ctx.translate(panX,panY);ctx.translate(240,160);ctx.scale(zoom,zoom);ctx.translate(-240,-160);
- drawTerrain();
- if(zoom>1.35){
-   for(let i=0;i<80;i++){let x=(i*53+13)%470,y=(i*29+8)%300;rect(ctx,x,y,2,2,i%2?"#e1d19e":"#738a57")}
-   // extra settlements and field texture
-   for(let i=0;i<22;i++){let x=300+(i*17)%105,y=100+(i*13)%88;rect(ctx,x,y,5,3,"#b28b58");rect(ctx,x+1,y-2,3,2,"#e1c48a")}
-   for(let i=0;i<15;i++){let x=110+(i*11)%58,y=205+(i*19)%80;rect(ctx,x,y,5,2,"#b3b77b")}
- }
- if(zoom>1.9){for(let i=0;i<32;i++){let x=(i*71)%460,y=(i*43)%300;rect(ctx,x,y,4,4,"#e0c990");rect(ctx,x+1,y-3,2,3,"#8b805e")}}
- // region labels
- const labels=[["ANATOLIA",155,80],["MESOPOTAMIA",380,124],["THE LEVANT",278,190],["EGYPT",135,254],["CYPRUS",248,178]];
- labels.forEach(([s,x,y])=>{pixelText(ctx,s,x,y,zoom>1.6?9:8,"#594c36")});
- pixelText(ctx,"MEDITERRANEAN SEA",245,232,7,"#d6e5c9");
- pixelText(ctx,"ARABIAN DESERT",380,290,7,"#806344");
- // highlight selected region
- if(selected){const p=regions[selected].points;ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();ctx.fillStyle="#e8a85a55";ctx.fill();ctx.strokeStyle="#8d4937";ctx.lineWidth=2;ctx.stroke()}
- // compass
- pixelText(ctx,"N",455,18,9,"#514b39");poly(ctx,[[455,22],[450,37],[455,33],[460,37]],"#7c6846");
- ctx.restore();
+function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);ctx.imageSmoothingEnabled=false;base=Math.max(vw/map.width,vh/map.height);scale=Math.max(scale,base);clamp();render()}
+function clamp(){const w=map.width*scale,h=map.height*scale;ox=Math.min(0,Math.max(vw-w,ox));oy=Math.min(0,Math.max(vh-h,oy))}
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);ctx.fillStyle="#6ca5ad";ctx.fillRect(0,0,vw,vh);ctx.imageSmoothingEnabled=false;ctx.drawImage(map,ox,oy,map.width*scale,map.height*scale)}
+function mapPoint(x,y){return{x:(x-ox)/scale,y:(y-oy)/scale}}
+function hit(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))inside=!inside}return inside}
+function zoomAt(factor,x=vw/2,y=vh/2){const old=scale;scale=Math.max(base,Math.min(base*4,scale*factor));ox=x-(x-ox)*scale/old;oy=y-(y-oy)*scale/old;clamp();render()}
+function showPanel(key){selected=key;const d=regions[key];drawWorld();render();detailOpen="";const pc=document.getElementById("panel-content");pc.innerHTML='<div class="ruler-card"><canvas id="ruler-pixel" width="52" height="58"></canvas><div class="ruler-info"><div class="kicker">CURRENT RULER</div><h2>'+d.ruler+'</h2><p>'+d.title+'</p></div></div><h2 class="region-title">'+d.name+'</h2><p class="region-subtitle">'+d.subtitle+'</p><p class="nation-desc">'+d.desc+'</p><div class="culture-religion"><button class="identity-card" data-kind="culture"><span class="identity-icon">'+d.cultureIcon+'</span><small>CULTURE</small><strong>'+d.culture+'</strong></button><button class="identity-card" data-kind="religion"><span class="identity-icon">'+d.religionIcon+'</span><small>RELIGION</small><strong>'+d.religion+'</strong></button></div><div id="identity-detail" class="identity-detail"></div><button class="select-nation" id="select-nation">SELECT THIS STARTING PLACE</button>';
+ pc.querySelectorAll(".identity-card").forEach(b=>b.addEventListener("click",()=>{const kind=b.dataset.kind;detailOpen=detailOpen===kind?"":kind;pc.querySelectorAll(".identity-card").forEach(x=>x.classList.toggle("active",x.dataset.kind===detailOpen));const box=pc.querySelector("#identity-detail");box.classList.toggle("open",!!detailOpen);box.textContent=detailOpen?(kind==="culture"?d.cultureText:d.religionText):""}));
+ pc.querySelector("#select-nation").addEventListener("click",()=>{document.getElementById("toast").textContent=d.name.toUpperCase()+" SELECTED · CHARACTER SETUP COMES NEXT";document.getElementById("toast").classList.add("visible")});
+ drawRuler(document.getElementById("ruler-pixel"),key);
 }
-function setZoom(next,anchorX=240,anchorY=160){
- const old=zoom;zoom=Math.max(1,Math.min(2.8,next));
- const factor=zoom/old;panX=anchorX-(anchorX-panX)*factor;panY=anchorY-(anchorY-panY)*factor;
- const limitX=240*(zoom-1),limitY=160*(zoom-1);panX=Math.max(-limitX,Math.min(limitX,panX));panY=Math.max(-limitY,Math.min(limitY,panY));
- document.getElementById("zoom-label").textContent=Math.round(zoom*100)+"%";drawMap();
-}
-function screenPoint(e){const r=mapCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*480/r.width,y:(e.clientY-r.top)*320/r.height}}
-function worldPoint(p){return{x:(p.x-panX-240)/zoom+240,y:(p.y-panY-160)/zoom+160}}
-function inside(point,polyPoints){let c=false;for(let i=0,j=polyPoints.length-1;i<polyPoints.length;j=i++){const a=polyPoints[i],b=polyPoints[j];if(((a[1]>point.y)!==(b[1]>point.y))&&(point.x<(b[0]-a[0])*(point.y-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
-function chooseRegion(key){
- selected=key;const d=regions[key];drawMap();
- const panel=document.getElementById("region-panel");
- panel.innerHTML='<p class="overline">YOUR STARTING POINT</p><div class="region-detail"><div class="region-era">'+d.era+'</div><h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="fact"><small>PEOPLE & POLITIES</small><p>'+d.people+'</p></div><div class="fact"><small>WHAT SHAPED THIS PLACE</small><p>'+d.context+'</p></div><div class="fact"><small>HISTORICAL NOTE</small><p>'+d.note+'</p></div></div>';
-}
-document.getElementById("start-game").addEventListener("click",()=>{title.classList.add("hidden");mapScreen.classList.remove("hidden");zoom=1;panX=0;panY=0;selected=null;document.getElementById("zoom-label").textContent="100%";document.getElementById("region-panel").innerHTML='<p class="overline">YOUR STARTING POINT</p><div class="empty-state"><div class="sun-symbol">☼</div><h3>A world of beginnings</h3><p>Select a region on the map to discover its landscapes, peoples, and historical context around 2000 BC.</p><span>YOUR STORY STARTS WITH A PLACE</span></div>';drawMap()});
-document.getElementById("back-menu").addEventListener("click",()=>{mapScreen.classList.add("hidden");title.classList.remove("hidden")});
-document.getElementById("zoom-in").addEventListener("click",()=>setZoom(zoom*1.25));
-document.getElementById("zoom-out").addEventListener("click",()=>setZoom(zoom/1.25));
-document.getElementById("reset-zoom").addEventListener("click",()=>{zoom=1;panX=0;panY=0;document.getElementById("zoom-label").textContent="100%";drawMap()});
-mapCanvas.addEventListener("wheel",e=>{e.preventDefault();const p=screenPoint(e);setZoom(zoom*(e.deltaY<0?1.12:1/1.12),p.x,p.y)},{passive:false});
-mapCanvas.addEventListener("pointerdown",e=>{const p=screenPoint(e);drag={x:p.x,y:p.y,startX:panX,startY:panY,moved:false};mapCanvas.setPointerCapture(e.pointerId);mapCanvas.classList.add("dragging")});
-mapCanvas.addEventListener("pointermove",e=>{if(!drag)return;const p=screenPoint(e),dx=p.x-drag.x,dy=p.y-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){const limX=240*(zoom-1),limY=160*(zoom-1);panX=Math.max(-limX,Math.min(limX,drag.startX+dx));panY=Math.max(-limY,Math.min(limY,drag.startY+dy));drawMap()}});
-mapCanvas.addEventListener("pointerup",e=>{if(!drag)return;const p=screenPoint(e);if(!drag.moved){const w=worldPoint(p);for(const [key,d] of Object.entries(regions)){if(inside(w,d.points)){chooseRegion(key);break}}}drag=null;mapCanvas.classList.remove("dragging")});
-mapCanvas.addEventListener("pointercancel",()=>{drag=null;mapCanvas.classList.remove("dragging")});
-drawTitle();drawMap();
+function drawRuler(c,key){const g=c.getContext("2d");g.imageSmoothingEnabled=false;const palettes={egypt:["#563a2d","#a65b3e","#d7a65c"],mesopotamia:["#47332c","#47736c","#c28a45"],levant:["#49362c","#8c5940","#d2b57a"],anatolia:["#44362c","#62734c","#bc8a4e"],cyprus:["#4d342b","#547d80","#d4b46d"]};const p=palettes[key];rect(g,0,0,52,58,"#9b8964");rect(g,0,0,52,30,"#bba77d");rect(g,5,38,42,20,"#66513c");rect(g,14,13,24,30,"#8b533b");rect(g,17,6,19,17,p[0]);rect(g,14,13,24,5,p[0]);rect(g,16,20,20,11,"#a96e4e");rect(g,18,22,3,3,"#f0dfb7");rect(g,30,22,3,3,"#f0dfb7");rect(g,19,23,2,2,"#282a25");rect(g,31,23,2,2,"#282a25");rect(g,22,31,8,2,"#50362c");rect(g,10,40,32,18,p[1]);rect(g,9,38,34,5,p[2]);rect(g,12,44,28,2,"#e0c78e");if(key==="egypt"){rect(g,14,4,24,5,"#b94e38");rect(g,12,8,28,3,"#d4a04e")}else if(key==="mesopotamia"){rect(g,13,4,26,7,"#344b43");rect(g,11,9,30,3,p[2])}else if(key==="anatolia"){rect(g,14,4,24,6,"#d0a04d");rect(g,17,1,18,5,p[1])}else{rect(g,14,5,24,4,p[2])}}
+document.getElementById("start-game").addEventListener("click",()=>{title.classList.add("hidden");world.classList.remove("hidden");resize();document.getElementById("toast").classList.remove("visible")});
+document.getElementById("back-menu").addEventListener("click",()=>{world.classList.add("hidden");title.classList.remove("hidden")});
+document.getElementById("close-panel").addEventListener("click",()=>document.getElementById("selection-panel").classList.toggle("collapsed"));
+document.getElementById("zoom-in").addEventListener("click",()=>zoomAt(1.25));document.getElementById("zoom-out").addEventListener("click",()=>zoomAt(.8));document.getElementById("recenter").addEventListener("click",()=>{scale=base;ox=(vw-map.width*scale)/2;oy=(vh-map.height*scale)/2;clamp();render()});
+let activePointers=new Map(),lastPinch=0,dragStart=null;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===1){dragStart={x:e.clientX,y:e.clientY,ox,oy,moved:false};canvas.classList.add("dragging")}else if(activePointers.size===2){dragStart=null;const a=[...activePointers.values()];lastPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
+canvas.addEventListener("pointermove",e=>{if(!activePointers.has(e.pointerId))return;const prev=activePointers.get(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===2){const a=[...activePointers.values()],dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};if(lastPinch)zoomAt(dist/lastPinch,mid.x,mid.y);lastPinch=dist}else if(activePointers.size===1&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.abs(dx)+Math.abs(dy)>4)dragStart.moved=true;if(dragStart.moved){ox=dragStart.ox+dx;oy=dragStart.oy+dy;clamp();render()}}});
+function pointerEnd(e){const was=activePointers.size;activePointers.delete(e.pointerId);if(was===1&&dragStart&&!dragStart.moved){const p=mapPoint(e.clientX,e.clientY);for(const [key,d] of Object.entries(regions)){if(hit(p,d.poly)){showPanel(key);document.getElementById("selection-panel").classList.remove("collapsed");break}}}if(activePointers.size<2)lastPinch=0;if(activePointers.size===0){dragStart=null;canvas.classList.remove("dragging")}else if(activePointers.size===1){const a=[...activePointers.values()][0];dragStart={x:a.x,y:a.y,ox,oy,moved:true}}}
+canvas.addEventListener("pointerup",pointerEnd);canvas.addEventListener("pointercancel",pointerEnd);
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.12:.89,e.clientX,e.clientY)},{passive:false});
+window.addEventListener("resize",()=>{if(!world.classList.contains("hidden"))resize()});
+function drawTitle(){const c=document.getElementById("title-canvas").getContext("2d");c.imageSmoothingEnabled=false;rect(c,0,0,320,180,"#d3a66d");rect(c,0,0,320,72,"#c98e5e");rect(c,0,72,320,108,"#527d78");poly(c,[[0,110],[52,68],[104,105],[158,62],[210,108],[265,70],[320,105],[320,180],[0,180]],"#857c58");rect(c,0,146,320,34,"#3c6951");for(let i=0;i<35;i++){let x=i*37%320,y=138+i*17%40;rect(c,x,y,4,7,"#31513e");rect(c,x-3,y-4,10,6,"#5e794b")}rect(c,228,86,43,49,"#a77a4d");rect(c,220,78,59,9,"#c29a5c");rect(c,235,66,29,12,"#d0a96b");rect(c,247,51,3,15,"#574b39")}
+drawTitle();drawWorld();
