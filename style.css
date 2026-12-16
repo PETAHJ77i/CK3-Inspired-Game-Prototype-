@@ -104,3 +104,8 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 .portrait-canvas.pixel-sprite{width:100%;height:100%;image-rendering:pixelated}
 #character-preview .fullbody-sprite{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .large-portrait .pixel-sprite{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+
+.pixel-sprite{display:block!important;background-repeat:no-repeat!important;background-size:300% 200%!important;image-rendering:pixelated!important;min-width:1px;min-height:1px}
+.portrait-canvas.pixel-sprite{width:100%;height:100%;flex:none;background-color:transparent!important}
+#character-preview .fullbody-sprite{width:100%;height:100%;background-color:transparent!important}
+.large-portrait .pixel-sprite{width:100%;height:100%;background-color:transparent!important}
