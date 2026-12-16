@@ -36,7 +36,7 @@
 .primary-action{background:#9a633e;border:2px solid #d2b274;color:#fff0cb}
 .creator-layout{width:min(1120px,100%);margin:20px auto;display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
 .creator-preview-column{position:sticky;top:20px;text-align:center}
-.preview-stage{height:390px;background:linear-gradient(#c7b68f,#7a8062 65%,#52614b);border:2px solid #a88b59;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding-top:8px}#character-preview{height:510px;width:210px;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 90%;animation:idle-sway 3.8s ease-in-out infinite}#character-preview svg{height:100%;width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #20251d66)}
+.preview-stage{height:390px;background:linear-gradient(#c7b68f,#7a8062 65%,#52614b);border:2px solid #a88b59;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;padding-top:8px}#character-preview{height:510px;width:210px;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 90%;animation:idle-sway 3.8s ease-in-out infinite}#character-preview svg{height:100%;width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #20251d66)}
 #character-preview{width:192px;height:224px;image-rendering:pixelated;transform-origin:50% 90%;animation:idle-sway 3.8s ease-in-out infinite}
 #character-preview.blink{filter:brightness(.82)}
 @keyframes idle-sway{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-3px) rotate(.7deg)}}
