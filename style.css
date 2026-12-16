@@ -14,3 +14,49 @@
 #world-map{image-rendering:pixelated}
 .map-topbar,.selection-panel,.map-controls,.toast,.open-panel{font-smooth:always}
 .selection-panel{backdrop-filter:blur(3px)}
+
+.full-screen-view{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(ellipse at 50% 18%,#455347 0,#263b36 42%,#172827 100%);color:#ead9b4;padding:22px 28px 36px}
+.screen-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #8c7951;padding-bottom:14px;font:10px "Courier New",monospace;letter-spacing:.14em;color:#cbb27c}
+.back-button,.secondary-action,.primary-action{padding:12px 17px;border:1px solid #b69a65;background:#293a35;color:#ead9b4;font:700 11px "Courier New",monospace;letter-spacing:.08em}
+.ruler-view-content{width:min(760px,94vw);margin:6vh auto 0;text-align:center}
+.screen-kicker,.fact-label{display:block;color:#c5a66c;font:10px "Courier New",monospace;letter-spacing:.16em}
+.ruler-view-content h1{font-size:clamp(30px,5vw,52px);margin:12px 0 8px}
+.screen-subtitle{color:#c9bd9e;font-style:italic}
+.ruler-showcase{display:flex;align-items:center;justify-content:center;gap:30px;margin:32px auto 20px}
+.large-portrait{width:170px;height:198px;border:2px solid #a88b59;background:#34433a;display:grid;place-items:center}
+.portrait-canvas{width:100%;height:100%;image-rendering:pixelated}
+.ruler-facts{display:flex;flex-direction:column;gap:10px;text-align:left;max-width:270px}
+.ruler-facts strong{font-size:18px;margin-bottom:16px}
+.heir-card{display:flex;align-items:center;gap:14px;text-align:left;width:min(360px,90%);margin:26px auto;padding:10px;background:#142321;border:1px solid #776644}
+.heir-portrait{width:54px;height:62px;background:#3a493d}
+.portrait-small{width:54px;height:62px}
+.heir-card strong,.heir-card small{display:block;margin-top:5px}
+.heir-card small{color:#c1b48f}
+.ruler-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.primary-action{background:#9a633e;border:2px solid #d2b274;color:#fff0cb}
+.creator-layout{width:min(1120px,100%);margin:20px auto;display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+.creator-preview-column{position:sticky;top:20px;text-align:center}
+.preview-stage{height:260px;background:linear-gradient(#b1a17a,#52614b);border:2px solid #a88b59;display:grid;place-items:center}
+#character-preview{width:192px;height:224px;image-rendering:pixelated;transform-origin:50% 90%;animation:idle-sway 3.8s ease-in-out infinite}
+#character-preview.blink{filter:brightness(.82)}
+@keyframes idle-sway{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-3px) rotate(.7deg)}}
+.preview-caption{font:10px "Courier New",monospace;letter-spacing:.14em;color:#d4b77b}
+.preview-hint{font-size:12px;color:#bdb59a}
+.creator-controls{display:flex;flex-direction:column;gap:12px}
+.creator-section{padding:15px;background:#172725d9;border:1px solid #796746}
+.creator-section h2{font:700 12px "Courier New",monospace;letter-spacing:.12em;color:#d8bd82;margin:0 0 13px}
+.creator-section h2 small{font-size:9px;color:#aa9c7a;margin-left:8px}
+.creator-section label{display:flex;flex-direction:column;gap:6px;font:11px "Courier New",monospace;color:#d7c8a5;margin:8px 0}
+.creator-section input:not([type=checkbox]):not([type=range]),.creator-section select{width:100%;padding:9px;background:#283b35;color:#f0dfb9;border:1px solid #81704d;min-height:36px}
+.creator-section input[type=color]{width:100%;height:38px;background:#283b35;border:1px solid #81704d}
+.creator-section input[type=range]{width:100%;accent-color:#c39a5b}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.creator-section .trait-option{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:8px;background:#283832;border:1px solid #665b40}
+.trait-option input{accent-color:#c49a5b}
+.god-toggle{display:flex;align-items:center;gap:8px;color:#e2bc77}
+.god-toggle input{accent-color:#d3a04f}
+.god-note{font-size:11px;color:#c4b998}
+.save-character{align-self:flex-end;min-width:220px}
+@media(max-width:700px){.full-screen-view{padding:12px}.ruler-view-content{margin-top:3vh}.ruler-showcase{gap:14px}.large-portrait{width:120px;height:140px}.ruler-facts strong{font-size:14px}.creator-layout{grid-template-columns:1fr;gap:12px}.creator-preview-column{position:static}.preview-stage{height:160px}#character-preview{width:110px;height:130px}.trait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.screen-topline{font-size:8px}.back-button{padding:9px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#character-preview{animation:none}}
