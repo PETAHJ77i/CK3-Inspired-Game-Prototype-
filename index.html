@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182b32">
+  <title>Bronze Age — A Living World Prototype</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Spectral:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><p class="eyebrow">A living world, shaped by people</p><h1>THE BRONZE AGE</h1></div></div>
+      <div class="era"><span class="live-dot"></span><span>WORLD START</span><strong>c. 2000 BC</strong></div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">FIRST STEPS INTO HISTORY</p>
+        <h2>Where will your story begin?</h2>
+        <p class="intro-copy">Explore the lands between the great rivers and the sea. Choose a region to learn about the people and worlds that flourished there.</p>
+      </div>
+      <div class="map-key"><span><i class="key-dot river"></i> Rivers</span><span><i class="key-dot land"></i> Fertile lands</span><span><i class="key-dot selected"></i> Selected region</span></div>
+    </section>
+
+    <section class="map-layout">
+      <div class="map-frame">
+        <div class="map-topline"><span>THE CRADLE OF CIVILIZATION</span><span>REGIONAL MAP · SCHEMATIC</span></div>
+        <svg id="world-map" viewBox="0 0 900 570" role="img" aria-label="Illustrated map of Anatolia, the Levant, Egypt, Mesopotamia and the eastern Mediterranean">
+          <defs>
+            <pattern id="grain" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1" fill="#d6bd83" opacity=".22"/><circle cx="29" cy="30" r="1.2" fill="#d6bd83" opacity=".18"/><path d="M10 36l5-2" stroke="#d6bd83" opacity=".18"/></pattern>
+            <pattern id="hills" width="54" height="36" patternUnits="userSpaceOnUse"><path d="M4 28 Q15 4 28 28 M26 30 Q38 9 50 30" fill="none" stroke="#a78c60" stroke-width="2" opacity=".55"/></pattern>
+            <filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#172c31" flood-opacity=".25"/></filter>
+          </defs>
+          <rect width="900" height="570" fill="#8ab7b1"/>
+          <path d="M0 0H900V570H0Z" fill="url(#grain)"/>
+          <path d="M0 0H900V120L820 145 720 130 640 160 550 130 460 145 370 120 270 145 170 115 80 145 0 120Z" fill="#6f9e9a" opacity=".5"/>
+          <path d="M0 0H900V570H0Z" fill="url(#grain)"/>
+          <!-- Landmass -->
+          <path d="M0 0H900V570H0Z" fill="#d8c79a"/>
+          <path d="M0 0H900V570H0Z" fill="url(#grain)"/>
+          <!-- Mediterranean and gulfs cut into land -->
+          <path d="M0 310 Q95 286 180 310 T350 300 Q405 315 460 300 Q520 280 580 310 Q640 330 700 305 Q760 290 900 320V570H0Z" fill="#78aaa8"/>
+          <path d="M0 310 Q95 286 180 310 T350 300 Q405 315 460 300 Q520 280 580 310 Q640 330 700 305 Q760 290 900 320" fill="none" stroke="#d8e2c4" stroke-width="5" opacity=".7"/>
+          <!-- regional terrain -->
+          <path d="M120 35L400 20 560 70 520 190 390 220 250 180 110 150Z" fill="#c6b486" stroke="#927d58" stroke-width="2"/>
+          <path d="M120 35L400 20 560 70 520 190 390 220 250 180 110 150Z" fill="url(#hills)" opacity=".8"/>
+          <path d="M500 85L760 90 850 190 780 300 650 285 565 220Z" fill="#d4bd86" stroke="#927d58" stroke-width="2"/>
+          <path d="M500 85L760 90 850 190 780 300 650 285 565 220Z" fill="url(#hills)" opacity=".55"/>
+          <path d="M400 190L575 200 650 295 560 365 430 350 360 285Z" fill="#d8c08a" stroke="#927d58" stroke-width="2"/>
+          <path d="M400 190L575 200 650 295 560 365 430 350 360 285Z" fill="url(#hills)" opacity=".35"/>
+          <path d="M230 270L360 265 400 350 360 500 260 520 200 430Z" fill="#d7c18d" stroke="#927d58" stroke-width="2"/>
+          <path d="M230 270L360 265 400 350 360 500 260 520 200 430Z" fill="#c7a96f" opacity=".25"/>
+          <path d="M565 220L650 285 780 300 760 420 680 455 590 400 560 365Z" fill="#d7c18d" stroke="#927d58" stroke-width="2"/>
+          <!-- river systems -->
+          <path d="M330 500 Q345 455 325 420 T335 350 Q350 320 330 285" fill="none" stroke="#4d9698" stroke-width="7" stroke-linecap="round"/>
+          <path d="M690 125 Q675 180 700 220 T710 290 Q720 330 690 380" fill="none" stroke="#4d9698" stroke-width="6" stroke-linecap="round"/>
+          <path d="M760 145 Q740 190 750 225 T730 300 Q725 340 690 380" fill="none" stroke="#4d9698" stroke-width="5" stroke-linecap="round"/>
+          <path d="M330 500 Q365 470 390 450 Q410 430 430 410" fill="none" stroke="#4d9698" stroke-width="4" stroke-linecap="round"/>
+          <!-- Nile delta and lush strip -->
+          <path d="M300 325 Q330 305 355 315 L375 350 350 380 325 370Z" fill="#9eae72"/>
+          <path d="M330 500 Q335 455 330 420 T340 355" fill="none" stroke="#a5b67a" stroke-width="19" opacity=".8"/>
+          <!-- Cyprus -->
+          <path d="M485 278 Q525 263 555 278 Q540 294 500 294 Q480 290 485 278Z" fill="#c5a96e" stroke="#927d58" stroke-width="2"/>
+          <!-- islands -->
+          <path d="M420 275l18-7 15 8-12 8Z M460 250l12-5 9 7-12 6Z M390 245l8-4 8 5-9 4Z" fill="#c5a96e"/>
+          <!-- labels and selectable regions -->
+          <g class="region" data-region="anatolia" tabindex="0" role="button" aria-label="Select Anatolia">
+            <path class="hit" d="M120 35L400 20 560 70 520 190 390 220 250 180 110 150Z"/>
+            <text x="310" y="112" class="region-name">ANATOLIA</text><text x="310" y="135" class="region-sub">Highlands &amp; plateaus</text>
+          </g>
+          <g class="region" data-region="mesopotamia" tabindex="0" role="button" aria-label="Select Mesopotamia">
+            <path class="hit" d="M565 85L760 90 850 190 780 300 650 285 565 220Z"/>
+            <text x="715" y="185" class="region-name">MESOPOTAMIA</text><text x="715" y="208" class="region-sub">Land between rivers</text>
+          </g>
+          <g class="region" data-region="levant" tabindex="0" role="button" aria-label="Select the Levant">
+            <path class="hit" d="M400 190L575 200 650 295 560 365 430 350 360 285Z"/>
+            <text x="500" y="265" class="region-name">THE LEVANT</text><text x="500" y="287" class="region-sub">Coast &amp; inland routes</text>
+          </g>
+          <g class="region" data-region="egypt" tabindex="0" role="button" aria-label="Select Egypt and the Nile Valley">
+            <path class="hit" d="M230 270L360 265 400 350 360 500 260 520 200 430Z"/>
+            <text x="292" y="420" class="region-name">EGYPT</text><text x="292" y="443" class="region-sub">The Nile Valley</text>
+          </g>
+          <g class="region" data-region="cyprus" tabindex="0" role="button" aria-label="Select Cyprus and the eastern Mediterranean">
+            <path class="hit" d="M475 260L565 260 570 310 475 310Z"/>
+            <text x="525" y="325" class="region-sub">CYPRUS</text>
+          </g>
+          <g class="map-note"><text x="42" y="535">MEDITERRANEAN SEA</text><text x="735" y="520">ARABIAN DESERT</text></g>
+          <g class="compass" transform="translate(825 48)"><path d="M0 28L10 0 20 28 10 22Z" fill="#876d48"/><text x="10" y="-7" text-anchor="middle">N</text></g>
+        </svg>
+        <div class="map-footer"><span>Illustrative geography · not to scale</span><span>SELECT A REGION TO CONTINUE ↗</span></div>
+      </div>
+      <aside class="info-panel" id="region-panel">
+        <div class="panel-kicker">YOUR STARTING POINT</div>
+        <div class="empty-state"><div class="sun-symbol">☼</div><h3>A world of beginnings</h3><p>Select a region on the map to discover its landscapes, peoples, and historical context around 2000 BC.</p><span class="hint">YOUR STORY STARTS WITH A PLACE</span></div>
+      </aside>
+    </section>
+
+    <section class="creator hidden" id="creator">
+      <div class="creator-heading"><div><p class="eyebrow">CHARACTER CREATION · STEP 02</p><h2>Give your story a face.</h2><p>Begin with a person rooted in this place and time. These are prototype choices, not a complete character system.</p></div><button class="text-button" id="back-to-map">← Change region</button></div>
+      <div class="creator-grid">
+        <div class="portrait-card">
+          <div class="portrait-scene"><div class="sun-disc"></div><div class="portrait" id="portrait"><div class="hair" id="hair"></div><div class="face"><div class="brow"></div><div class="eyes"><i></i><i></i></div><div class="nose"></div><div class="mouth"></div></div><div class="neck"></div><div class="body" id="body"></div></div></div>
+          <div class="portrait-caption"><span>CHARACTER PREVIEW</span><strong id="preview-name">A new life</strong></div>
+        </div>
+        <div class="creator-controls">
+          <label>NAME<input id="character-name" maxlength="24" value="Naram" autocomplete="off"></label>
+          <div class="control-row"><label>HAIRSTYLE<select id="hairstyle"><option value="short">Short curls</option><option value="long">Long hair</option><option value="shaved">Shaved sides</option></select></label><label>CLOTHING<select id="clothing"><option value="linen">Linen tunic</option><option value="wool">Woven robe</option><option value="royal">Decorated garment</option></select></label></div>
+          <fieldset><legend>STARTING TRAITS</legend><p class="field-note">Choose up to two qualities that shape this person's outlook.</p><div class="trait-options"><label><input type="checkbox" name="trait" value="Curious"><span>✧ Curious</span></label><label><input type="checkbox" name="trait" value="Ambitious"><span>♜ Ambitious</span></label><label><input type="checkbox" name="trait" value="Patient"><span>◷ Patient</span></label><label><input type="checkbox" name="trait" value="Bold"><span>⚔ Bold</span></label><label><input type="checkbox" name="trait" value="Cunning"><span>☾ Cunning</span></label><label><input type="checkbox" name="trait" value="Kind"><span>♡ Kind</span></label></div></fieldset>
+          <button class="primary-button" id="begin-story">CREATE CHARACTER <span>→</span></button>
+          <p class="microcopy">A first glimpse of the character system. More cultures, appearances, traits, and life paths will come later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-card hidden" id="story-card"><div class="story-icon">✦</div><div><p class="eyebrow">YOUR STORY BEGINS</p><h2 id="story-title"></h2><p id="story-description"></p></div><button id="restart" class="text-button">Start over ↺</button></section>
+    <footer><span>AN EARLY PROTOTYPE</span><span>HISTORY IS A POSSIBILITY, NOT A SCRIPT.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
