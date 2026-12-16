@@ -40,7 +40,7 @@ function drawTerrain(){
   const pts=points.map(p=>project(p[0],p[1]));
   if(pts.length<2)return;
   // A broken, irregular foothill band joins the peaks into one landform.
-  m.beginPath();pts.forEach((p,i)=>{const wobble=Math.sin(i*2.1+seed)*2.2;m.lineTo(p[0],p[1]+5+wobble)}); 
+  m.beginPath();pts.forEach((p,i)=>{const wobble=Math.sin(i*2.1+seed)*2.2;i?m.lineTo(p[0],p[1]+5+wobble):m.moveTo(p[0],p[1]+5+wobble)}); 
   for(let i=pts.length-1;i>=0;i--){const p=pts[i],wobble=Math.sin(i*1.7+seed)*2.8;m.lineTo(p[0],p[1]+10+wobble)}
   m.closePath();m.fillStyle="#a99a73";m.fill();
   // A restrained dark lower edge gives the ridge a little definition without a raised or glossy look.
