@@ -24,6 +24,7 @@ function drawTerrain(){
  if(lat<30&&lon>30&&lon<55){col=i%3?"#b39b6f":"#d9c18a"}else if(lat>36&&lon>25&&lon<48){col=i%3?"#a6a078":"#d0bf91"}else{col=i%3?"#d4c295":"#c0aa7d"}
  m.globalAlpha=.23+(i%4)*.045;m.fillStyle=col;m.fillRect(x,y,w,h)}
  m.globalAlpha=1;
+ drawPoliticalLayer();
  // Fertile ground is a quiet change in land tone, not a bright stripe.
  function ribbon(points,color,width,alpha){m.save();m.globalAlpha=alpha;m.beginPath();points.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.strokeStyle=color;m.lineWidth=width;m.lineCap="round";m.lineJoin="round";m.stroke();m.restore()}
  // Nile floodplain: narrow, restrained green-brown wash, with a slightly broader delta.
@@ -61,6 +62,30 @@ function drawTerrain(){
 }
 function drawMapLabels(){const labels=[["ANATOLIA",34.5,39.5,16],["BLACK SEA",34,42.6,13],["MEDITERRANEAN SEA",29,34.3,14],["MESOPOTAMIA",44.5,34,15],["THE LEVANT",35.7,32,13],["EGYPT",29.5,27,15],["ARABIAN DESERT",45,25,14],["CYPRUS",33.4,34.8,11],["NILE",31.3,25,11],["TIGRIS",44.3,34.2,9],["EUPHRATES",41.2,34.1,9],["RED SEA",36,23,11],["PERSIAN GULF",50,27,10]];
  ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.textAlign="center";ctx.textBaseline="middle";for(const [t,lon,lat,size] of labels){const [x,y]=project(lon,lat);ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=3;ctx.strokeStyle="#e8d8ad";ctx.strokeText(t,x,y);ctx.fillStyle="#554d39";ctx.fillText(t,x,y)}ctx.restore()}
+
+function drawPoliticalLayer(){
+ const realms=[
+  {c:"#b96b4f",p:[[25,32],[33.2,32],[34.2,30],[34,21],[25,21]]},
+  {c:"#a9a05e",p:[[26,42],[43,42],[43,37],[39,36],[36,37],[31,36],[26,37]]},
+  {c:"#b47b52",p:[[33.1,36.5],[37.8,36.5],[38.4,29],[33.2,29]]},
+  {c:"#728f91",p:[[38,38],[48.5,38],[50.2,34],[48,28],[42,27],[38,30]]}
+ ];
+ m.save();m.globalAlpha=.58;
+ realms.forEach(r=>{m.beginPath();r.p.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.closePath();m.fillStyle=r.c;m.fill();m.strokeStyle="#514a39";m.lineWidth=2.2;m.stroke()});
+ m.globalAlpha=.65;m.strokeStyle="#4e4938";m.lineWidth=1.15;
+ const borders=[[[29.8,31.5],[30.3,28],[30.5,24],[30.7,21.5]],[[31.4,31.7],[31.3,29],[31.4,26],[31.5,23]],[[33.2,31],[32.8,28],[32.6,25]],[[28,37],[32,38],[36,37.4],[40,37.8]],[[34,40],[35,38],[36.5,36.5]],[[37.2,35.8],[39.5,35],[42,34.5],[45,34]],[[40,37.8],[41,35.8],[42.5,33],[44,30]],[[44,37],[45.2,35],[46.5,33],[48,31]],[[34,35.5],[35,33],[36.3,30]]];
+ borders.forEach(line=>{m.beginPath();line.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.stroke()});
+ m.restore();
+}
+function drawPixelShield(c,x,y,color,mark){
+ c.save();c.translate(x,y);c.fillStyle="#171c19";c.fillRect(-8,-10,17,21);c.fillStyle="#d0b06a";c.fillRect(-7,-9,15,18);c.fillStyle=color;c.fillRect(-5,-7,11,13);c.fillRect(-4,6,9,3);c.fillStyle="#f0d89c";c.font="bold 10px Georgia";c.textAlign="center";c.textBaseline="middle";c.fillText(mark,0,-1);c.restore();
+}
+function drawSettlements(c){
+ const places=[["MEMPHIS",31.2,29.9,"#b64d37","✦"],["THEBES",32.6,25.7,"#b64d37","☼"],["UR",46.1,30.9,"#597e92","✦"],["URUK",45.6,31.3,"#597e92","◆"],["NIPPUR",45.9,32.1,"#597e92","✚"],["MARI",40.9,34.5,"#597e92","✦"],["EBLA",38.8,35.8,"#a56a48","◆"],["BYBLOS",35.2,34.1,"#a56a48","✚"]];
+ c.save();c.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);c.imageSmoothingEnabled=true;
+ places.forEach(([name,lon,lat,color,mark])=>{const [x,y]=project(lon,lat);drawPixelShield(c,x,y,color,mark);c.font="bold 10px Georgia";c.textAlign="left";c.textBaseline="middle";c.lineWidth=2.5;c.strokeStyle="#e4d3a9";c.strokeText(name,x+11,y+1);c.fillStyle="#51452f";c.fillText(name,x+11,y+1)});
+ c.restore();
+}
 function drawWorld(){m.clearRect(0,0,map.width,map.height);drawTerrain();if(selected){const a=regions[selected].area;const [x1,y1]=project(a[0],a[1]),[x2,y2]=project(a[2],a[3]);m.strokeStyle="#f0c96f";m.lineWidth=3;m.setLineDash([7,5]);m.strokeRect(x1,y2,x2-x1,y1-y2);m.setLineDash([])}}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);ctx.imageSmoothingEnabled=false;base=Math.max(vw/map.width,vh/map.height);if(!initialized){scale=base;ox=(vw-map.width*scale)/2;oy=(vh-map.height*scale)/2;initialized=true}else scale=Math.max(scale,base);clamp();render()}
 function clamp(){const w=map.width*scale,h=map.height*scale;if(w<=vw)ox=(vw-w)/2;else ox=Math.min(0,Math.max(vw-w,ox));if(h<=vh)oy=(vh-h)/2;else oy=Math.min(0,Math.max(vh-h,oy))}
