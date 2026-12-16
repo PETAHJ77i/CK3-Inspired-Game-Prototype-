@@ -100,7 +100,7 @@ function showPanel(key){selected=key;const d=regions[key];drawWorld();render();d
 const heirs={egypt:{name:"Prince Seneb",age:18,relation:"Designated heir"},mesopotamia:{name:"Prince Amar-Sin",age:16,relation:"Royal heir"},levant:{name:"Yahmil",age:21,relation:"Chosen successor"},anatolia:{name:"Tudhaliya",age:19,relation:"Royal heir"},cyprus:{name:"Aplu's nephew",age:24,relation:"Community successor"}};
 const rulerScreen=document.getElementById("ruler-screen"),creatorScreen=document.getElementById("creator-screen");
 let creatorState={god:false,skin:"#9a6548",hair:"#211b18",style:"wavy",beard:"short",height:50,muscle:45,personality:[],genetic:[]};
-const bronzeSpriteUrl="assets/bronze-character-atlas.png?v=20261216d";
+const bronzeSpriteUrl="assets/bronze-character-atlas.png?v=20261216e";
 function portraitMarkup(key,small=false){
  const indices={egypt:0,mesopotamia:1,levant:2,anatolia:3,cyprus:4};
  const index=((indices[key]??0)+(small?1:0))%6;
