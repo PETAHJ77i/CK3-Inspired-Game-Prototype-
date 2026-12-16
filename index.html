@@ -1,54 +1,84 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172b2d"><title>The Bronze Age Revival</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#171d1a"><title>The Bronze Age Revival</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <section id="title-screen" class="title-screen">
- <canvas id="title-canvas" width="320" height="180"></canvas><div class="title-content">
-  <p class="eyebrow">A WORLD OF ANCIENT POSSIBILITIES</p><h1>THE BRONZE AGE<br><span>REVIVAL</span></h1>
+ <canvas id="title-canvas" width="320" height="180"></canvas>
+ <div class="title-vignette"></div>
+ <div class="title-content frame-panel">
+  <p class="eyebrow">✦ &nbsp; A WORLD OF ANCIENT POSSIBILITIES &nbsp; ✦</p>
+  <div class="title-emblem">𓂀</div>
+  <h1>THE BRONZE AGE<br><span>REVIVAL</span></h1>
   <p class="subtitle">Build a legacy. Shape a civilization. Rewrite history.</p>
   <button id="start-game" class="gold-button">START NEW GAME <span>▶</span></button>
-  <p class="version">EARLY PROTOTYPE · c. 2000 BC</p>
- </div><div class="title-footer">MESOPOTAMIA · THE LEVANT · EGYPT</div>
+  <p class="version">EARLY PROTOTYPE &nbsp;·&nbsp; c. 2000 BC</p>
+ </div>
+ <div class="title-footer">MESOPOTAMIA &nbsp;✦&nbsp; THE LEVANT &nbsp;✦&nbsp; EGYPT</div>
 </section>
+
 <main id="world-screen" class="world-screen hidden">
- <canvas id="world-map" aria-label="Full-screen pixel-art map. Drag to pan, pinch or scroll to zoom, and tap a region to select it."></canvas>
- <div class="map-topbar"><button id="back-menu">← MENU</button><div><span class="game-name">THE BRONZE AGE REVIVAL</span><span class="date">WORLD START · c. 2000 BC</span></div><div class="map-help">DRAG TO MOVE · SCROLL / PINCH TO ZOOM</div></div>
- <aside id="selection-panel" class="selection-panel hidden">
-  <div class="panel-heading"><span>YOUR STARTING POINT</span><button id="close-panel" aria-label="Close information panel">×</button></div>
+ <canvas id="world-map" aria-label="Ancient world map. Drag to pan, pinch or scroll to zoom, and tap a region to select it."></canvas>
+ <header class="map-topbar">
+  <button id="back-menu" class="top-menu-button">☰ &nbsp; MENU</button>
+  <div class="brand-lockup"><span class="brand-mark">𓂀</span><div><span class="game-name">THE BRONZE AGE REVIVAL</span><span class="date">WORLD START · c. 2000 BC</span></div></div>
+  <div class="resource-strip">
+   <div><b>◈</b><strong>120</strong><small>+7.2</small></div><div><b>♛</b><strong>164</strong><small>+2.83</small></div><div><b>⚒</b><strong>201</strong><small>+0.10</small></div><div><b>✚</b><strong>224</strong><small>+1.35</small></div><div><b>♟</b><strong>2,619</strong><small>—</small></div>
+  </div>
+ </header>
+ <aside id="selection-panel" class="selection-panel hidden frame-panel">
+  <div class="panel-heading"><span>✦ &nbsp; CHOOSE YOUR BEGINNING</span><button id="close-panel" aria-label="Close information panel">×</button></div>
   <div id="panel-content" class="panel-content">
-   <div class="empty-panel"><div class="sun">☼</div><h2>Choose your beginning</h2><p>Explore the ancient lands. Select a region on the map to see its ruler, culture, and religion.</p></div>
+   <div class="empty-panel"><div class="sun">☼</div><h2>Choose your beginning</h2><p>Explore the ancient lands. Select a region to discover its ruler, culture, and faith.</p></div>
   </div>
  </aside>
- <button id="open-panel" class="open-panel hidden">☰ INFO</button><div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter map">⌖</button></div>
+ <button id="open-panel" class="open-panel hidden">☰ &nbsp; INFO</button>
+ <div class="map-mode"><span>POLITICAL MAP</span><small>SELECTING: REALMS</small></div>
+ <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter map">⌖</button></div>
+ <div class="map-bottom-bar"><span class="map-date">✦ &nbsp; 1st day of the first month, 2000 BC</span><span class="map-help">DRAG TO MOVE &nbsp;·&nbsp; SCROLL / PINCH TO ZOOM</span></div>
  <div id="toast" class="toast">SELECT A REGION TO BEGIN</div>
 </main>
 
 <section id="ruler-screen" class="full-screen-view hidden">
- <div class="screen-topline"><button id="ruler-back" class="back-button">← BACK TO MAP</button><span>THE BRONZE AGE REVIVAL</span></div>
- <div class="ruler-view-content"><p class="screen-kicker">YOUR CHOSEN STARTING REALM</p><h1 id="ruler-screen-title"></h1><p id="ruler-screen-subtitle" class="screen-subtitle"></p>
-  <div class="ruler-showcase"><div id="ruler-screen-portrait" class="large-portrait"></div><div class="ruler-facts"><span class="fact-label">CULTURE</span><strong id="ruler-culture"></strong><span class="fact-label">RELIGION</span><strong id="ruler-faith"></strong></div></div>
-  <div class="heir-card"><div id="heir-portrait" class="heir-portrait"></div><div><span class="fact-label">HEIR TO THE THRONE</span><strong id="heir-name"></strong><small id="heir-meta"></small></div></div>
-  <div class="ruler-actions"><button id="play-ruler" class="secondary-action">PLAY AS THIS RULER</button><button id="create-ruler" class="primary-action">CREATE YOUR OWN RULER</button></div>
+ <div class="screen-topline"><button id="ruler-back" class="back-button">← &nbsp; BACK TO MAP</button><span>THE BRONZE AGE REVIVAL</span><span class="screen-era">YOUR CHOSEN REALM</span></div>
+ <div class="ruler-view-content frame-panel">
+  <div class="ruler-heading"><p class="screen-kicker">THE RULER OF YOUR CHOSEN LAND</p><h1 id="ruler-screen-title"></h1><p id="ruler-screen-subtitle" class="screen-subtitle"></p></div>
+  <div class="ruler-showcase">
+   <div class="large-portrait-wrap"><div id="ruler-screen-portrait" class="large-portrait"></div><span class="portrait-caption">CURRENT RULER</span></div>
+   <div class="ruler-facts">
+    <div class="fact-block"><span class="fact-label">CULTURE</span><strong id="ruler-culture"></strong></div>
+    <div class="fact-block"><span class="fact-label">RELIGION</span><strong id="ruler-faith"></strong></div>
+    <div class="heir-card"><div id="heir-portrait" class="heir-portrait"></div><div><span class="fact-label">HEIR TO THE THRONE</span><strong id="heir-name"></strong><small id="heir-meta"></small></div></div>
+   </div>
+  </div>
+  <div class="ruler-actions"><button id="play-ruler" class="secondary-action">♛ &nbsp; PLAY AS THIS RULER</button><button id="create-ruler" class="primary-action">✦ &nbsp; CREATE YOUR OWN RULER</button></div>
  </div>
 </section>
+
 <section id="creator-screen" class="full-screen-view creator-view hidden">
- <div class="screen-topline"><button id="creator-back" class="back-button">← BACK TO RULER</button><span>CREATE YOUR CHARACTER</span><label class="god-toggle"><input id="creator-god" type="checkbox"> GOD MODE</label></div>
+ <div class="screen-topline"><button id="creator-back" class="back-button">← &nbsp; BACK TO RULER</button><span>CREATE YOUR CHARACTER</span><label class="god-toggle"><input id="creator-god" type="checkbox"> GOD MODE</label></div>
  <div class="creator-layout">
-  <div class="creator-preview-column"><div class="preview-stage"><div id="character-preview" aria-label="Full-body character preview"></div></div><p class="preview-caption">CHARACTER PREVIEW</p><p class="preview-hint">Your character gently moves and blinks.</p></div>
+  <div class="creator-preview-column frame-panel">
+   <div class="preview-header">CHARACTER PORTRAIT</div>
+   <div class="preview-stage"><div id="character-preview" aria-label="Full-body character preview"></div></div>
+   <p class="preview-caption">YOUR CHARACTER</p><p class="preview-hint">A living portrait, with a subtle idle animation.</p>
+  </div>
   <div class="creator-controls">
-   <section class="creator-section"><h2>IDENTITY & APPEARANCE</h2><label>Character name<input id="character-name" type="text" maxlength="32" placeholder="Enter a name"></label>
-    <div class="control-grid"><label>Skin tone<select id="skin-tone"><option value="#f0c9a4">Light</option><option value="#d5a17a">Olive</option><option value="#b77c57">Warm brown</option><option value="#9a6548" selected>Brown</option><option value="#684331">Deep brown</option></select></label>
-    <label>Hairstyle<select id="hair-style"><option value="wavy">Wavy</option><option value="cropped">Short / cropped</option><option value="curly">Curly</option><option value="long">Long</option><option value="braids">Braided</option></select></label>
-    <label>Hair color<input id="hair-color" type="color" value="#211b18"></label><label>Facial hair<select id="facial-hair"><option value="none">None</option><option value="mustache">Mustache</option><option value="goatee">Goatee</option><option value="short" selected>Short beard</option><option value="full">Full beard</option></select></label></div>
+   <section class="creator-section frame-panel"><h2>✦ &nbsp; IDENTITY & APPEARANCE</h2><label>Character name<input id="character-name" type="text" maxlength="32" placeholder="Enter a name"></label>
+    <div class="control-grid">
+     <label>Skin tone<select id="skin-tone"><option value="#f0c9a4">Light</option><option value="#d5a17a">Olive</option><option value="#b77c57">Warm brown</option><option value="#9a6548" selected>Brown</option><option value="#684331">Deep brown</option></select></label>
+     <label>Hairstyle<select id="hair-style"><option value="wavy">Wavy</option><option value="cropped">Short / cropped</option><option value="curly">Curly</option><option value="long">Long</option><option value="braids">Braided</option></select></label>
+     <label>Hair color<input id="hair-color" type="color" value="#211b18"></label>
+     <label>Facial hair<select id="facial-hair"><option value="none">None</option><option value="mustache">Mustache</option><option value="goatee">Goatee</option><option value="short" selected>Short beard</option><option value="full">Full beard</option></select></label>
+    </div>
    </section>
-   <section class="creator-section"><h2>BACKGROUND</h2><div class="control-grid"><label>Culture<input id="character-culture" type="text"></label><label>Religion<input id="character-religion" type="text"></label></div>
+   <section class="creator-section frame-panel"><h2>✦ &nbsp; BACKGROUND & PHYSIQUE</h2><div class="control-grid"><label>Culture<input id="character-culture" type="text"></label><label>Religion<input id="character-religion" type="text"></label></div>
     <label>Height <span id="height-value">50%</span><input id="height-range" type="range" min="1" max="100" value="50"></label><label>Muscle mass <span id="muscle-value">45%</span><input id="muscle-range" type="range" min="0" max="100" value="45"></label>
    </section>
-   <section class="creator-section"><h2>PERSONALITY TRAITS <small>CHOOSE UP TO 3</small></h2><div class="trait-grid">
+   <section class="creator-section frame-panel"><h2>✦ &nbsp; PERSONALITY TRAITS <small>CHOOSE UP TO 3</small></h2><div class="trait-grid">
     <label class="trait-option"><input type="checkbox" data-group="personality" value="Brave">Brave</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Ambitious">Ambitious</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Kind">Kind</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Deceitful">Deceitful</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Calm">Calm</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Wrathful">Wrathful</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Generous">Generous</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Arrogant">Arrogant</label><label class="trait-option"><input type="checkbox" data-group="personality" value="Curious">Curious</label></div></section>
-   <section class="creator-section"><h2>GENETIC TRAITS <small>CHOOSE UP TO 2</small></h2><div class="trait-grid">
+   <section class="creator-section frame-panel"><h2>✦ &nbsp; GENETIC TRAITS <small>CHOOSE UP TO 2</small></h2><div class="trait-grid">
     <label class="trait-option"><input type="checkbox" data-group="genetic" value="Herculean">Herculean</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Genius">Genius</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Beautiful">Beautiful</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Quick">Quick</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Albino">Albino</label><label class="trait-option"><input type="checkbox" data-group="genetic" value="Robust">Robust</label></div><p id="god-note" class="god-note">Standard creation: choose up to 3 personality traits and 2 genetic traits.</p></section>
-   <button id="save-character" class="primary-action save-character">CREATE CHARACTER</button>
+   <button id="save-character" class="primary-action save-character">CREATE CHARACTER &nbsp; ▶</button>
   </div>
  </div>
 </section>
-\n<script src="map-data.js"></script><script src="app.js"></script></body></html>
+<script src="map-data.js"></script><script src="app.js"></script></body></html>
