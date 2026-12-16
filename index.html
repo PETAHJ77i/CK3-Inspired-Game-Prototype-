@@ -1,43 +1,24 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172b2d">
-<title>The Bronze Age Revival</title><link rel="stylesheet" href="style.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172b2d"><title>The Bronze Age Revival</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<main class="game-shell">
-<section id="title-screen" class="screen title-screen">
-  <div class="title-art"><canvas id="title-canvas" width="320" height="180" aria-label="Pixel-art Bronze Age landscape"></canvas></div>
-  <div class="title-content">
-    <p class="overline">A WORLD OF ANCIENT POSSIBILITIES</p>
-    <h1>THE BRONZE AGE<br><span>REVIVAL</span></h1>
-    <p class="subtitle">Build a legacy. Shape a civilization. Rewrite history.</p>
-    <button id="start-game" class="gold-button">START NEW GAME <span>▶</span></button>
-    <p class="version">EARLY PROTOTYPE · c. 2000 BC</p>
-  </div>
-  <div class="title-footer"><span>MESOPOTAMIA · THE LEVANT · EGYPT</span><span>HISTORY IS A POSSIBILITY, NOT A SCRIPT</span></div>
+<section id="title-screen" class="title-screen">
+ <canvas id="title-canvas" width="320" height="180"></canvas><div class="title-content">
+  <p class="eyebrow">A WORLD OF ANCIENT POSSIBILITIES</p><h1>THE BRONZE AGE<br><span>REVIVAL</span></h1>
+  <p class="subtitle">Build a legacy. Shape a civilization. Rewrite history.</p>
+  <button id="start-game" class="gold-button">START NEW GAME <span>▶</span></button>
+  <p class="version">EARLY PROTOTYPE · c. 2000 BC</p>
+ </div><div class="title-footer">MESOPOTAMIA · THE LEVANT · EGYPT</div>
 </section>
-
-<section id="map-screen" class="screen map-screen hidden">
-  <header class="map-header">
-    <button id="back-menu" class="back-button">← MAIN MENU</button>
-    <div class="header-title"><span class="mini-mark">✦</span><div><p class="overline">THE BRONZE AGE REVIVAL</p><h2>Choose your beginning</h2></div></div>
-    <div class="date-chip">WORLD START <strong>c. 2000 BC</strong></div>
-  </header>
-  <div class="map-intro"><div><p class="overline">THE CRADLE OF CIVILIZATION</p><p>Explore the lands between the great rivers and the sea. Zoom in to discover the terrain, then choose a region.</p></div><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-zoom" class="reset-zoom">RESET</button></div></div>
-  <div class="map-layout">
-    <div class="map-window">
-      <canvas id="world-map" width="480" height="320" tabindex="0" aria-label="Zoomable pixel-art map. Select a region."></canvas>
-      <div class="map-hint"><span>✥ DRAG TO PAN</span><span>SCROLL OR +/- TO ZOOM</span><span>CLICK A REGION TO SELECT</span></div>
-    </div>
-    <aside class="region-panel" id="region-panel">
-      <p class="overline">YOUR STARTING POINT</p>
-      <div class="empty-state"><div class="sun-symbol">☼</div><h3>A world of beginnings</h3><p>Select a region on the map to discover its landscapes, peoples, and historical context around 2000 BC.</p><span>YOUR STORY STARTS WITH A PLACE</span></div>
-    </aside>
+<main id="world-screen" class="world-screen hidden">
+ <canvas id="world-map" aria-label="Full-screen pixel-art map. Drag to pan, pinch or scroll to zoom, and tap a region to select it."></canvas>
+ <div class="map-topbar"><button id="back-menu">← MENU</button><div><span class="game-name">THE BRONZE AGE REVIVAL</span><span class="date">WORLD START · c. 2000 BC</span></div><div class="map-help">DRAG TO MOVE · SCROLL / PINCH TO ZOOM</div></div>
+ <aside id="selection-panel" class="selection-panel">
+  <div class="panel-heading"><span>YOUR STARTING POINT</span><button id="close-panel" aria-label="Close information panel">×</button></div>
+  <div id="panel-content" class="panel-content">
+   <div class="empty-panel"><div class="sun">☼</div><h2>Choose your beginning</h2><p>Explore the ancient lands. Select a region on the map to see its ruler, culture, and religion.</p></div>
   </div>
-  <footer><span>ILLUSTRATIVE GEOGRAPHY · NOT TO SCALE</span><span>AN EARLY PROTOTYPE</span></footer>
-</section>
+ </aside>
+ <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter map">⌖</button></div>
+ <div id="toast" class="toast">SELECT A REGION TO BEGIN</div>
 </main>
-<script src="app.js"></script>
-</body></html>
+<script src="app.js"></script></body></html>
