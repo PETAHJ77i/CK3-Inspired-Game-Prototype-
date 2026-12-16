@@ -6,7 +6,7 @@ const regions={
  mesopotamia:{name:"Mesopotamia",subtitle:"THE TIGRIS & EUPHRATES",ruler:"King Ibbi-Sin",title:"A ruler of the southern city-states",culture:"Sumerian & Akkadian traditions",cultureIcon:"𒀭",cultureText:"Cities of southern Mesopotamia shared cuneiform traditions while using different languages and maintaining strong local identities.",religion:"Mesopotamian city cults",religionIcon:"✦",religionText:"City gods, temple institutions, and shared stories shaped religious life; worship varied from city to city.",desc:"The broad plains between the Tigris and Euphrates supported dense cities, irrigation, and powerful local rulers. Political control was shifting around 2000 BC.",color:"#a67c4c",poly:[[425,174],[478,167],[512,206],[505,272],[470,302],[434,275],[407,229]]},
  levant:{name:"The Levant",subtitle:"EASTERN MEDITERRANEAN",ruler:"Chief Abdi-Heba",title:"A local ruler of the coastal hills",culture:"Levantine city cultures",cultureIcon:"✥",cultureText:"A network of towns, ports, and inland communities connected by trade, shared customs, and local languages.",religion:"Local West Semitic traditions",religionIcon:"☼",religionText:"Communities honored local deities and household traditions. Religious practice varied between cities and regions.",desc:"A corridor of coastal towns, inland valleys, and trade routes linking Egypt with Anatolia and Mesopotamia.",color:"#9e895a",poly:[[300,215],[375,207],[421,250],[404,315],[349,326],[307,284]]},
  anatolia:{name:"Anatolia",subtitle:"THE ANATOLIAN PLATEAU",ruler:"King Pithana",title:"A fictional local highland ruler",culture:"Anatolian communities",cultureIcon:"✧",cultureText:"The peninsula held many communities with distinct languages and traditions. Later Hittite political power had not yet taken shape as a major empire.",religion:"Local Anatolian traditions",religionIcon:"☀",religionText:"Religious life varied across settlements and regions, with local deities, sacred places, and ritual traditions.",desc:"A highland world of mountain passes, river valleys, farming settlements, and emerging trade networks.",color:"#9b936b",poly:[[178,104],[331,87],[385,142],[359,211],[300,215],[240,185],[180,172]]},
- cyprus:{name:"Cyprus",subtitle:"ISLAND OF COPPER & SEA ROUTES",ruler:"Elder Aplu",title:"A fictional community leader",culture:"Cypriot island communities",cultureIcon:"◈",cultureText:"Island settlements were connected to Anatolia and the Levant through seafaring, exchange, and copper working.",religion:"Local island traditions",religionIcon:"✺",religionText:"The details of religious practice are uncertain; local ritual traditions likely varied between communities.",desc:"A strategically placed island in the eastern Mediterranean, with important copper resources and maritime connections.",color:"#a88d5c",poly:[[263,273],[292,267],[307,278],[289,290],[265,287]]}
+ cyprus:{name:"Cyprus",subtitle:"ISLAND OF COPPER & SEA ROUTES",ruler:"Elder Aplu",title:"A fictional community leader",culture:"Cypriot island communities",cultureIcon:"◈",cultureText:"Island settlements were connected to Anatolia and the Levant through seafaring, exchange, and copper working.",religion:"Local island traditions",religionIcon:"✺",religionText:"The details of religious practice are uncertain; local ritual traditions likely varied between communities.",desc:"A distinct island in the eastern Mediterranean, south of Anatolia and west of the Levant, with important copper resources and maritime connections.",color:"#a88d5c",poly:[[240,211],[259,204],[282,208],[291,218],[270,227],[247,224]]}
 };
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x|0,y|0,w|0,h|0)}
 function poly(c,p,col){c.fillStyle=col;c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill()}
@@ -53,7 +53,7 @@ function drawWorld(){
  // scrub, oasis, palms
  for(let i=0;i<60;i++){let x=(i*83+17)%630,y=(i*47+23)%470;if((x<250&&y>210)||(x>270&&y>270)){rect(c,x,y,2,5,"#806b45");rect(c,x-2,y-2,6,3,"#82935c")}}
  // island of Cyprus
- poly(c,[[270,270],[284,263],[305,267],[313,276],[296,283],[278,281]],"#d8c28f");
+ poly(c,[[242,213],[257,207],[278,210],[286,217],[269,224],[249,222]],"#d8c28f");
  // Crete and Aegean islands
  poly(c,[[184,211],[204,209],[217,214],[202,219]],"#d8c28f");rect(c,232,220,5,3,"#d8c28f");rect(c,248,228,4,3,"#d8c28f");rect(c,263,236,4,3,"#d8c28f");
 
@@ -68,7 +68,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeig
 function clamp(){const w=map.width*scale,h=map.height*scale;if(w<=vw)ox=(vw-w)/2;else ox=Math.min(0,Math.max(vw-w,ox));if(h<=vh)oy=(vh-h)/2;else oy=Math.min(0,Math.max(vh-h,oy))}
 function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);ctx.fillStyle="#5b929b";ctx.fillRect(0,0,vw,vh);ctx.imageSmoothingEnabled=false;ctx.drawImage(map,ox,oy,map.width*scale,map.height*scale);drawMapLabels()}
 function drawMapLabels(){
- const labels=[["ANATOLIA",405,239,12],["BLACK SEA",520,148,11],["MEDITERRANEAN SEA",330,305,11],["MESOPOTAMIA",580,340,12],["LEVANT",481,367,11],["EGYPT",288,439,12],["ARABIAN DESERT",532,508,11],["CYPRUS",451,415,10],["NILE",306,534,10],["TIGRIS",614,370,9],["EUPHRATES",557,390,9]];
+ const labels=[["ANATOLIA",405,239,12],["BLACK SEA",520,148,11],["MEDITERRANEAN SEA",330,305,11],["MESOPOTAMIA",580,340,12],["LEVANT",481,367,11],["EGYPT",288,439,12],["ARABIAN DESERT",532,508,11],["CYPRUS",425,338,10],["NILE",306,534,10],["TIGRIS",614,370,9],["EUPHRATES",557,390,9]];
  ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.textAlign="center";ctx.textBaseline="middle";
  for(const [t,x,y,size] of labels){ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=2/scale;ctx.strokeStyle="#eee4bd";ctx.strokeText(t,x+160,y+120);ctx.fillStyle="#403d30";ctx.fillText(t,x+160,y+120)}ctx.restore();
 }
@@ -80,7 +80,32 @@ function showPanel(key){selected=key;const d=regions[key];document.getElementByI
  pc.querySelector("#select-nation").addEventListener("click",()=>{document.getElementById("toast").textContent=d.name.toUpperCase()+" SELECTED · CHARACTER SETUP COMES NEXT";document.getElementById("toast").classList.add("visible")});
  drawRuler(document.getElementById("ruler-pixel"),key);
 }
-function drawRuler(c,key){const g=c.getContext("2d");g.imageSmoothingEnabled=false;const palettes={egypt:["#563a2d","#a65b3e","#d7a65c"],mesopotamia:["#47332c","#47736c","#c28a45"],levant:["#49362c","#8c5940","#d2b57a"],anatolia:["#44362c","#62734c","#bc8a4e"],cyprus:["#4d342b","#547d80","#d4b46d"]};const p=palettes[key];rect(g,0,0,52,58,"#9b8964");rect(g,0,0,52,30,"#bba77d");rect(g,5,38,42,20,"#66513c");rect(g,14,13,24,30,"#8b533b");rect(g,17,6,19,17,p[0]);rect(g,14,13,24,5,p[0]);rect(g,16,20,20,11,"#a96e4e");rect(g,18,22,3,3,"#f0dfb7");rect(g,30,22,3,3,"#f0dfb7");rect(g,19,23,2,2,"#282a25");rect(g,31,23,2,2,"#282a25");rect(g,22,31,8,2,"#50362c");rect(g,10,40,32,18,p[1]);rect(g,9,38,34,5,p[2]);rect(g,12,44,28,2,"#e0c78e");if(key==="egypt"){rect(g,14,4,24,5,"#b94e38");rect(g,12,8,28,3,"#d4a04e")}else if(key==="mesopotamia"){rect(g,13,4,26,7,"#344b43");rect(g,11,9,30,3,p[2])}else if(key==="anatolia"){rect(g,14,4,24,6,"#d0a04d");rect(g,17,1,18,5,p[1])}else{rect(g,14,5,24,4,p[2])}}
+function drawRuler(c,key){
+ const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.clearRect(0,0,52,58);
+ const palettes={egypt:{bg:"#b99a66",dark:"#382b27",skin:"#b97550",light:"#e1aa79",hair:"#382b25",cloth:"#a64e35",trim:"#e0b65d",head:"#c04d38"},mesopotamia:{bg:"#9a9a78",dark:"#292c29",skin:"#a96c4e",light:"#d89c70",hair:"#30251f",cloth:"#52756b",trim:"#d2ad67",head:"#3f594d"},levant:{bg:"#a8a17b",dark:"#352c27",skin:"#b87955",light:"#e2ae7d",hair:"#493126",cloth:"#8b6040",trim:"#d6bb82",head:"#a27a49"},anatolia:{bg:"#8e9a7b",dark:"#302b25",skin:"#b77954",light:"#e2ad7b",hair:"#392b25",cloth:"#65724d",trim:"#c9a35c",head:"#bb8d50"},cyprus:{bg:"#8ba6a0",dark:"#302925",skin:"#bd805b",light:"#e9b783",hair:"#483027",cloth:"#4e7780",trim:"#dfbd78",head:"#c39a61"}};
+ const p=palettes[key]||palettes.levant;const R=(x,y,w,h,col)=>rect(g,x,y,w,h,col);const P=(pts,col)=>poly(g,pts,col);
+ R(0,0,52,58,p.bg);R(0,0,52,5,"#d2bd8c");R(0,5,52,2,"#a48b5f");
+ // distant stonework and warm shadow
+ for(let i=0;i<7;i++){R((i*13)%52,10+(i%3)*13,5,2,"#c9b487");R((i*17+7)%52,16+(i%4)*9,3,2,"#817e60")}
+ R(4,40,44,18,p.dark);P([[8,58],[10,43],[17,38],[35,38],[43,44],[47,58]],p.cloth);R(9,44,5,14,p.dark);R(38,44,5,14,p.dark);
+ // tunic and layered collar
+ P([[16,37],[36,37],[43,44],[47,58],[5,58],[9,44]],p.cloth);P([[16,40],[24,44],[28,44],[36,40],[40,58],[12,58]],p.trim);P([[19,39],[25,44],[27,44],[33,39],[31,49],[21,49]],"#ead19a");
+ R(24,34,7,8,p.skin);R(23,36,9,3,p.dark);
+ // ears and face silhouette
+ R(13,20,4,8,p.skin);R(35,20,4,8,p.skin);R(16,14,20,24,p.dark);R(17,15,18,22,p.skin);R(18,17,16,17,p.light);R(17,27,3,7,p.skin);R(33,27,3,7,p.skin);
+ // brow, eyes and pupils stay clearly visible
+ R(18,21,6,2,p.hair);R(29,21,6,2,p.hair);R(19,23,4,2,"#f2dfb6");R(30,23,4,2,"#f2dfb6");R(21,23,2,2,"#292b27");R(31,23,2,2,"#292b27");R(23,27,5,2,p.skin);R(25,26,2,4,"#98583f");R(23,32,7,2,"#704238");R(24,33,5,1,"#f0c08b");
+ // hair mass with individual locks and highlights
+ P([[15,20],[14,13],[18,8],[24,6],[31,7],[37,12],[38,19],[35,17],[33,13],[29,12],[25,14],[21,12],[18,17]],p.hair);R(17,13,3,5,p.dark);R(21,10,3,4,p.dark);R(25,9,3,3,p.dark);R(30,10,3,4,p.dark);R(34,14,3,5,p.dark);R(17,17,3,3,p.head);R(32,15,3,2,p.head);
+ // distinctive headwear and ornament
+ if(key==="egypt"){P([[13,15],[13,8],[19,4],[33,4],[39,9],[39,18],[35,16],[33,10],[19,10],[17,17]],p.head);R(14,13,4,5,p.trim);R(35,13,4,5,p.trim);R(23,5,7,2,"#e9c46d");R(25,3,3,3,p.trim)}
+ else if(key==="mesopotamia"){P([[14,15],[14,8],[19,5],[32,5],[38,9],[38,14],[34,12],[31,9],[20,9],[18,16]],p.head);R(17,8,19,2,p.trim);R(19,5,3,3,p.trim);R(29,5,3,3,p.trim)}
+ else if(key==="anatolia"){P([[15,14],[15,8],[20,4],[31,4],[37,9],[36,15],[32,12],[20,12]],p.head);R(19,5,14,2,p.trim);R(23,2,7,3,p.head)}
+ else if(key==="cyprus"){R(15,9,22,4,p.head);R(18,7,16,3,p.trim);R(18,13,3,3,p.hair);R(32,13,3,3,p.hair)}
+ else {R(15,9,22,4,p.head);R(18,7,16,2,p.trim);R(18,13,3,3,p.hair);R(32,13,3,3,p.hair)}
+ // jewelry, garment seams and woven pattern
+ R(15,46,3,2,p.trim);R(34,46,3,2,p.trim);R(24,47,5,2,p.dark);R(25,48,3,3,p.trim);R(10,53,32,1,p.trim);R(18,55,2,2,p.dark);R(32,55,2,2,p.dark);
+}
 document.getElementById("start-game").addEventListener("click",()=>{title.classList.add("hidden");world.classList.remove("hidden");resize();document.getElementById("toast").classList.remove("visible")});
 document.getElementById("back-menu").addEventListener("click",()=>{world.classList.add("hidden");title.classList.remove("hidden")});
 document.getElementById("close-panel").addEventListener("click",()=>{document.getElementById("selection-panel").classList.add("collapsed");document.getElementById("open-panel").classList.remove("hidden")});document.getElementById("open-panel").addEventListener("click",()=>{document.getElementById("selection-panel").classList.remove("collapsed");document.getElementById("open-panel").classList.add("hidden")});
