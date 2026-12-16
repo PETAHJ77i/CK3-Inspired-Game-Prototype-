@@ -9,3 +9,8 @@
 @media(max-width:650px){.map-topbar{height:50px;padding:0 9px;gap:9px}.map-topbar button{padding:7px;font-size:9px}.game-name{font-size:10px}.date{font-size:8px}.map-help{display:none}.selection-panel{top:50px;width:min(310px,82vw);min-width:0}.panel-content{padding:12px}.ruler-card{grid-template-columns:84px 1fr}.ruler-card canvas{width:84px;height:100px}.ruler-info h2{font-size:18px}.map-controls{right:9px;bottom:12px}.toast{bottom:12px;left:auto;right:60px;transform:none;font-size:8px}.title-content{padding:38px 15px}}
 
 .selection-panel.collapsed{transform:translateX(-105%)}.selection-panel{transition:transform .18s ease}.open-panel{position:absolute;z-index:4;left:10px;top:66px;padding:10px 12px;background:#1b2d2ddd;border:1px solid #b69a65;color:#f0ddb4;font:10px "Courier New",monospace;letter-spacing:.08em}
+
+/* Rebuilt geographic pixel-art map */
+#world-map{image-rendering:pixelated}
+.map-topbar,.selection-panel,.map-controls,.toast,.open-panel{font-smooth:always}
+.selection-panel{backdrop-filter:blur(3px)}
