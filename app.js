@@ -61,7 +61,7 @@ function drawTerrain(){
  for(const ring of geo.land)polygon(m,ring,null,"#8c805f");
 }
 function drawMapLabels(){const labels=[["ANATOLIA",34.5,39.5,16],["BLACK SEA",34,42.6,13],["MEDITERRANEAN SEA",29,34.3,14],["MESOPOTAMIA",44.5,34,15],["THE LEVANT",35.7,32,13],["EGYPT",29.5,27,15],["ARABIAN DESERT",45,25,14],["CYPRUS",33.4,34.8,11],["NILE",31.3,25,11],["TIGRIS",44.3,34.2,9],["EUPHRATES",41.2,34.1,9],["RED SEA",36,23,11],["PERSIAN GULF",50,27,10]];
- ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.textAlign="center";ctx.textBaseline="middle";for(const [t,lon,lat,size] of labels){const [x,y]=project(lon,lat);ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=3;ctx.strokeStyle="#e8d8ad";ctx.strokeText(t,x,y);ctx.fillStyle="#554d39";ctx.fillText(t,x,y)}ctx.restore()}
+ ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.textAlign="center";ctx.textBaseline="middle";for(const [t,lon,lat,size] of labels){const [x,y]=project(lon,lat);ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=3;ctx.strokeStyle="#e8d8ad";ctx.strokeText(t,x,y);ctx.fillStyle="#554d39";ctx.fillText(t,x,y)}ctx.restore();drawSettlements(ctx)}
 
 function drawPoliticalLayer(){
  const realms=[
