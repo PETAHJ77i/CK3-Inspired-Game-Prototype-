@@ -101,8 +101,8 @@ const heirs={egypt:{name:"Prince Seneb",age:18,relation:"Designated heir"},mesop
 const rulerScreen=document.getElementById("ruler-screen"),creatorScreen=document.getElementById("creator-screen");
 let creatorState={god:false,skin:"#9a6548",hair:"#211b18",style:"wavy",beard:"short",height:50,muscle:45,personality:[],genetic:[]};
 const bronzeSpriteAtlas=new Image();
-bronzeSpriteAtlas.src="assets/bronze-character-atlas.png";
-bronzeSpriteAtlas.onload=paintSpriteCanvases;
+bronzeSpriteAtlas.src="assets/bronze-character-atlas.png?v=20261216c";
+bronzeSpriteAtlas.onload=paintSpriteCanvases;bronzeSpriteAtlas.onerror=()=>console.error("Character sprite atlas failed to load:",bronzeSpriteAtlas.src);
 function paintSpriteCanvases(){
  if(!bronzeSpriteAtlas.complete||!bronzeSpriteAtlas.naturalWidth)return;
  document.querySelectorAll("canvas.pixel-sprite").forEach(c=>{
