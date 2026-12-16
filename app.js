@@ -64,17 +64,18 @@ function drawMapLabels(){const labels=[["ANATOLIA",34.5,39.5,16],["BLACK SEA",34
  ctx.save();ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.textAlign="center";ctx.textBaseline="middle";for(const [t,lon,lat,size] of labels){const [x,y]=project(lon,lat);ctx.font="italic "+size+"px Georgia,serif";ctx.lineWidth=3;ctx.strokeStyle="#e8d8ad";ctx.strokeText(t,x,y);ctx.fillStyle="#554d39";ctx.fillText(t,x,y)}ctx.restore();drawSettlements(ctx)}
 
 function drawPoliticalLayer(){
+ // Mutually exclusive regional territories. Their shared edges meet; no translucent
+ // rectangle overlays or stacked fills. The surrounding land remains untouched.
  const realms=[
-  {c:"#b96b4f",p:[[25,32],[33.2,32],[34.2,30],[34,21],[25,21]]},
-  {c:"#a9a05e",p:[[26,42],[43,42],[43,37],[39,36],[36,37],[31,36],[26,37]]},
-  {c:"#b47b52",p:[[33.1,36.5],[37.8,36.5],[38.4,29],[33.2,29]]},
-  {c:"#728f91",p:[[38,38],[48.5,38],[50.2,34],[48,28],[42,27],[38,30]]}
+  {c:"#b96b4f",p:[[25,21],[33.2,21],[33.2,31.8],[31.5,31.4],[29.7,31.8],[25,31.8]]}, // Egypt
+  {c:"#a9a05e",p:[[26,36.1],[31,36.1],[33.2,35.5],[36,36],[39,36.1],[38,39],[35,41],[31,41],[27,39]]}, // Anatolia
+  {c:"#b47b52",p:[[33.2,31.8],[36.5,31.8],[39,33],[39,36.1],[36,36],[33.2,35.5]]}, // Levant
+  {c:"#728f91",p:[[39,27],[50,27],[50,33],[47,35],[44,37],[41,38],[39,36.1]]} // Mesopotamia
  ];
- m.save();m.globalAlpha=.58;
- realms.forEach(r=>{m.beginPath();r.p.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.closePath();m.fillStyle=r.c;m.fill();m.strokeStyle="#514a39";m.lineWidth=2.2;m.stroke()});
- m.globalAlpha=.65;m.strokeStyle="#4e4938";m.lineWidth=1.15;
- const borders=[[[29.8,31.5],[30.3,28],[30.5,24],[30.7,21.5]],[[31.4,31.7],[31.3,29],[31.4,26],[31.5,23]],[[33.2,31],[32.8,28],[32.6,25]],[[28,37],[32,38],[36,37.4],[40,37.8]],[[34,40],[35,38],[36.5,36.5]],[[37.2,35.8],[39.5,35],[42,34.5],[45,34]],[[40,37.8],[41,35.8],[42.5,33],[44,30]],[[44,37],[45.2,35],[46.5,33],[48,31]],[[34,35.5],[35,33],[36.3,30]]];
- borders.forEach(line=>{m.beginPath();line.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.stroke()});
+ m.save();m.globalAlpha=.20;
+ realms.forEach(r=>{m.beginPath();r.p.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.closePath();m.fillStyle=r.c;m.fill()});
+ m.globalAlpha=.48;m.strokeStyle="#5a4d37";m.lineWidth=1.35;
+ realms.forEach(r=>{m.beginPath();r.p.forEach((p,i)=>{const q=project(p[0],p[1]);i?m.lineTo(q[0],q[1]):m.moveTo(q[0],q[1])});m.closePath();m.stroke()});
  m.restore();
 }
 function drawPixelShield(c,x,y,color,mark){
@@ -94,24 +95,28 @@ function zoomAt(factor,x=vw/2,y=vh/2){const old=scale;scale=Math.max(base*.62,Ma
 function drawRuler(c,key){const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.clearRect(0,0,52,58);const pal={egypt:["#b99a66","#382b27","#b97550","#a64e35","#e0b65d"],mesopotamia:["#9a9a78","#292c29","#a96c4e","#52756b","#d2ad67"],levant:["#a8a17b","#352c27","#b87955","#8b6040","#d6bb82"],anatolia:["#8e9a7b","#302b25","#b77954","#65724d","#c9a35c"],cyprus:["#8ba6a0","#302925","#bd805b","#4e7780","#dfbd78"]}[key];const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};R(0,0,52,58,pal[0]);for(let i=0;i<9;i++)R(i*7%52,8+i*11%42,4,2,"#d3c394");R(4,40,44,18,pal[1]);R(8,42,36,16,pal[3]);R(16,15,20,23,pal[1]);R(17,16,18,21,pal[2]);R(18,8,16,10,pal[1]);R(16,13,4,9,pal[1]);R(32,13,4,9,pal[1]);R(19,22,4,2,"#f2dfb6");R(30,22,4,2,"#f2dfb6");R(21,22,2,2,"#292b27");R(31,22,2,2,"#292b27");R(21,30,11,3,pal[1]);R(22,34,8,2,pal[4]);R(20,10,3,6,pal[4]);R(29,10,3,6,pal[4]);}
 function showPanel(key){selected=key;const d=regions[key];drawWorld();render();document.getElementById("selection-panel").classList.remove("hidden");document.getElementById("selection-panel").classList.remove("collapsed");document.getElementById("open-panel").classList.add("hidden");const pc=document.getElementById("panel-content");pc.innerHTML='<div class="ruler-card"><div id="ruler-pixel" class="portrait-canvas"></div><div class="ruler-info"><div class="kicker">CURRENT RULER</div><h2>'+d.ruler+'</h2><p>'+d.title+'</p></div></div><h2 class="region-title">'+d.name+'</h2><p class="region-subtitle">'+d.subtitle+'</p><p class="nation-desc">'+d.desc+'</p><div class="culture-religion"><button class="identity-card" data-kind="culture"><span class="identity-icon">'+d.cultureIcon+'</span><small>CULTURE</small><strong>'+d.culture+'</strong></button><button class="identity-card" data-kind="religion"><span class="identity-icon">'+d.religionIcon+'</span><small>RELIGION</small><strong>'+d.religion+'</strong></button></div><div id="identity-detail" class="identity-detail"></div><button class="select-nation" id="select-nation">SELECT THIS STARTING PLACE</button>';
  pc.querySelectorAll(".identity-card").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.kind;const box=pc.querySelector("#identity-detail");pc.querySelectorAll(".identity-card").forEach(x=>x.classList.toggle("active",x===b));box.classList.toggle("open",box.dataset.kind!==k);box.dataset.kind=box.dataset.kind===k?"":k;box.textContent=box.dataset.kind?(k==="culture"?d.cultureText:d.religionText):""}));
- pc.querySelector("#select-nation").addEventListener("click",()=>openRulerScreen(key));document.getElementById("ruler-pixel").innerHTML=portraitMarkup(key)}
+ pc.querySelector("#select-nation").addEventListener("click",()=>openRulerScreen(key));document.getElementById("ruler-pixel").innerHTML=portraitMarkup(key);paintSpriteCanvases()}
 
 const heirs={egypt:{name:"Prince Seneb",age:18,relation:"Designated heir"},mesopotamia:{name:"Prince Amar-Sin",age:16,relation:"Royal heir"},levant:{name:"Yahmil",age:21,relation:"Chosen successor"},anatolia:{name:"Tudhaliya",age:19,relation:"Royal heir"},cyprus:{name:"Aplu's nephew",age:24,relation:"Community successor"}};
 const rulerScreen=document.getElementById("ruler-screen"),creatorScreen=document.getElementById("creator-screen");
 let creatorState={god:false,skin:"#9a6548",hair:"#211b18",style:"wavy",beard:"short",height:50,muscle:45,personality:[],genetic:[]};
-function portraitMarkup(key,small=false){
- const variants={
-  egypt:{skin:"#a66c4b",hair:"#211812",style:"tied",beard:"full",cloth:"#b68b54"},
-  mesopotamia:{skin:"#b77c57",hair:"#251a16",style:"curly",beard:"short",cloth:"#9b7950"},
-  levant:{skin:"#c18b65",hair:"#2a211c",style:"wavy",beard:"mustache",cloth:"#a58a68"},
-  anatolia:{skin:"#b47b58",hair:"#3a261b",style:"braids",beard:"goatee",cloth:"#9a805a"},
-  cyprus:{skin:"#c18b65",hair:"#2d211a",style:"long",beard:"none",cloth:"#b09a6d"}
- };
- const heirVariants={egypt:{style:"cropped",beard:"short"},mesopotamia:{style:"wavy",beard:"mustache"},levant:{style:"curly",beard:"none"},anatolia:{style:"cropped",beard:"short"},cyprus:{style:"tied",beard:"mustache"}};
- const v=Object.assign({},variants[key]||variants.egypt,small?(heirVariants[key]||{}):{});
- return '<div class="portrait-canvas '+(small?'portrait-small':'')+'" data-person="'+key+'">'+renderCharacterSvg({...v,portrait:true,muscle:small?38:58})+'</div>';
+const bronzeSpriteAtlas=new Image();
+bronzeSpriteAtlas.src="assets/bronze-character-atlas.png";
+bronzeSpriteAtlas.onload=paintSpriteCanvases;
+function paintSpriteCanvases(){
+ if(!bronzeSpriteAtlas.complete||!bronzeSpriteAtlas.naturalWidth)return;
+ document.querySelectorAll("canvas.pixel-sprite").forEach(c=>{
+  const index=Math.max(0,Math.min(5,Number(c.dataset.spriteIndex)||0));
+  const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);
+  g.drawImage(bronzeSpriteAtlas,(index%3)*48,Math.floor(index/3)*96,48,96,0,0,c.width,c.height);
+ });
 }
-function openRulerScreen(key){const d=regions[key],h=heirs[key];document.getElementById("ruler-screen-title").textContent=d.ruler;document.getElementById("ruler-screen-subtitle").textContent=d.title+" · "+d.name;document.getElementById("ruler-screen-portrait").innerHTML=portraitMarkup(key);document.getElementById("heir-portrait").innerHTML=portraitMarkup(key,true);document.getElementById("heir-name").textContent=h.name;document.getElementById("heir-meta").textContent=h.relation+" · Age "+h.age;document.getElementById("ruler-culture").textContent=d.culture;document.getElementById("ruler-faith").textContent=d.religion;rulerScreen.dataset.region=key;world.classList.add("hidden");rulerScreen.classList.remove("hidden");}
+function portraitMarkup(key,small=false){
+ const indices={egypt:0,mesopotamia:1,levant:2,anatolia:3,cyprus:4};
+ const index=((indices[key]??0)+(small?1:0))%6;
+ return '<canvas class="portrait-canvas pixel-sprite '+(small?'portrait-small':'')+'" data-sprite-index="'+index+'" width="96" height="192" aria-label="Bronze Age character portrait"></canvas>';
+}
+function openRulerScreen(key){const d=regions[key],h=heirs[key];document.getElementById("ruler-screen-title").textContent=d.ruler;document.getElementById("ruler-screen-subtitle").textContent=d.title+" · "+d.name;document.getElementById("ruler-screen-portrait").innerHTML=portraitMarkup(key);document.getElementById("heir-portrait").innerHTML=portraitMarkup(key,true);paintSpriteCanvases();document.getElementById("heir-name").textContent=h.name;document.getElementById("heir-meta").textContent=h.relation+" · Age "+h.age;document.getElementById("ruler-culture").textContent=d.culture;document.getElementById("ruler-faith").textContent=d.religion;rulerScreen.dataset.region=key;world.classList.add("hidden");rulerScreen.classList.remove("hidden");}
 document.getElementById("ruler-back").addEventListener("click",()=>{rulerScreen.classList.add("hidden");world.classList.remove("hidden")});
 document.getElementById("play-ruler").addEventListener("click",()=>showToast("PLAYING AS THE CURRENT RULER WILL BE ADDED IN A FUTURE UPDATE"));
 document.getElementById("create-ruler").addEventListener("click",()=>openCreator(rulerScreen.dataset.region));
@@ -150,7 +155,7 @@ function renderCharacterSvg(opts={}){
  '<path d="M94 111 L90 128 L96 131" fill="none" stroke="#744a36" stroke-width="2.5"/><path d="M86 139 Q94 142 102 139" fill="none" stroke="#552e28" stroke-width="2.8" stroke-linecap="square"/><g fill="url(#ch)" stroke="#17120f" stroke-width="1.2">'+beardShape+'</g><path d="M86 139 Q94 142 102 139" fill="none" stroke="#552e28" stroke-width="2.6" stroke-linecap="square"/></g>'+
  '<path d="M53 168 Q94 188 135 168" fill="none" stroke="#d2b273" stroke-width="3"/><path d="M75 338 Q94 347 113 338" fill="none" stroke="#d2b273" stroke-width="2"/><path d="M78 348 L110 348" stroke="#473d2d" stroke-width="2"/></svg>';
 }
-function updateCharacterPreview(){const c=document.getElementById("character-preview");if(!c)return;c.innerHTML=renderCharacterSvg({skin:creatorState.skin,hair:creatorState.hair,style:creatorState.style,beard:creatorState.beard,muscle:creatorState.muscle,blink:characterBlink});}
+function updateCharacterPreview(){const c=document.getElementById("character-preview");if(!c)return;const styles={wavy:0,cropped:1,curly:2,long:4,braids:5,tied:3};const index=styles[creatorState.style]??0;c.innerHTML='<canvas class="pixel-sprite fullbody-sprite" data-sprite-index="'+index+'" width="144" height="288" aria-label="Full-body pixel-art character"></canvas>';paintSpriteCanvases();}
 document.getElementById("creator-back").addEventListener("click",()=>{creatorScreen.classList.add("hidden");rulerScreen.classList.remove("hidden")});
 document.getElementById("creator-god").addEventListener("change",e=>{creatorState.god=e.target.checked;document.getElementById("god-note").textContent=creatorState.god?"God Mode: trait limits lifted for this prototype. Advanced powers will arrive later.":"Standard creation: choose up to 3 personality traits and 2 genetic traits.";document.querySelectorAll(".trait-option input").forEach(x=>x.disabled=false);});
 ["skin-tone","hair-color","hair-style","facial-hair"].forEach(id=>document.getElementById(id).addEventListener("input",e=>{const v=e.target.value;if(id==="skin-tone")creatorState.skin=v;if(id==="hair-color")creatorState.hair=v;if(id==="hair-style")creatorState.style=v;if(id==="facial-hair")creatorState.beard=v;updateCharacterPreview()}));
